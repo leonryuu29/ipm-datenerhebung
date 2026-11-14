@@ -12,22 +12,17 @@ git push
 
 传到共享文件夹“IPM Gruppe 6”的根目录（现在没有子文件夹）：
 
-| 文件 | 为什么传 |
-| --- | --- |
-| `reports\FELDLISTE_v0.2_DE.pdf` | 字段清单。第 1 级是变体表和战略画像，第 2 级是 8 个 ERP 数据块。概念组拿它作参考整理字段 |
-| `praesentation\ARCHITEKTUR_DATENERHEBUNG_DE.png` | 数据流程图，一眼看出数据从哪来、到哪去 |
+只传 `reports\FELDLISTE_v0.2_DE.pdf`：字段清单。第 1 级是变体表和战略画像，第 2 级是 8 个 ERP 数据块。概念组拿它作参考整理字段。
 
-不用传：Schema（给程序读的）、Excel 模板（字段还会变）、测试文件。
+不用传：流程图（会上已经带大家过了一遍）、Schema（给程序读的）、Excel 模板（字段还会变）、测试文件。
 
 ## 3. 群里发消息（和上传同一天）
 
-> Hi zusammen, ich habe zwei Dateien in den Drive-Ordner gelegt:
-> – FELDLISTE_v0.2_DE.pdf: alle Felder, die wir bisher vorschlagen. Teil 2 sind die ERP-Datenblöcke (Stückliste, Arbeitsplan, Aufträge, Kosten, Kunden, Wettbewerb).
-> – ARCHITEKTUR_DATENERHEBUNG_DE.png: der Ablauf von den Daten bis zur JSON-Datei.
+> Hi zusammen, ich habe unsere Feldliste in den Drive-Ordner gelegt (FELDLISTE_v0.2_DE.pdf). Da stehen alle Felder, die wir bisher vorschlagen. Teil 2 sind die ERP-Datenblöcke (Stückliste, Arbeitsplan, Aufträge, Kosten, Kunden, Wettbewerb).
 > Must_Have und Bemerkung sind schon raus, wie am Freitag besprochen.
 > @Lukas @David: Nehmt die Feldliste und die ERP-Datenblöcke gern als Grundlage für eure Felder. Auf der letzten Seite stehen ein paar offene Fragen. Sagt Bescheid, wenn eure Fassung fertig ist, dann gleichen wir ab.
 
-中文意思：我在 Drive 放了两个文件：字段清单 v0.2（第 2 部分是 ERP 数据块：物料清单、工艺路线、订单、成本、客户、竞品），以及从数据到 JSON 的流程图。Must_Have 和 Bemerkung 已按周五说的去掉。Lukas、David，可以拿字段清单和 ERP 数据块作为你们整理字段的基础，最后一页有几个待定问题。你们的版本出来后告诉我，我们再核对。
+中文意思：我把字段清单 v0.2 放到 Drive 了，里面是我们目前建议的所有字段，第 2 部分是 ERP 数据块（物料清单、工艺路线、订单、成本、客户、竞品）。Must_Have 和 Bemerkung 已按周五说的去掉。Lukas、David，可以拿字段清单和 ERP 数据块作为你们整理字段的基础，最后一页有几个待定问题。你们的版本出来后告诉我，我们再核对。
 
 ## 4. 给 Jonas 发消息（尽快，他没来开会）
 
