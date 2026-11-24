@@ -2,6 +2,46 @@
 
 依据：24.11. 会议录音（34:15 Yannick：“ERP 那套无所谓，我只需要 JSON……下周五把 JSON 做完，示例数据要够，并按你们的数据块组织”）以及 Yu 在 24.11. 晚上的说明。
 
+## 0. 一页总览（24.11. 晚补充）
+
+### Yannick 的理解偏差
+- Yannick 会上说“只要 JSON，把战略那两样去掉就行”。他心里想的多半是**原型演示里那个小 JSON**，也就是 14 个测试变体的平表。
+- 实际上我们给他们介绍的 ERP 数据块是**完整数据包**，有 10 块。那张平表只是其中的 `varianten` 一块。
+- 所以周五交付时要讲清楚：**交的是完整数据包，平表只是其中一块；哪些块用、哪些不用，由他们告诉我们。**
+- 会上可以说（德语）：*„Die kleine JSON aus der Prototyp-Demo ist nur der Block ‚Varianten‘. Das komplette Datenpaket hat alle ERP-Blöcke. Sagt uns einfach, welche Blöcke ihr braucht.“*
+
+### 测试值怎么来
+- 不手填。用脚本（`testdaten.py` 扩展）从 14 个测试变体**自动生成**各块的示例行，固定随机种子，标记 `SYNTHETIC`。
+- 每块几行，但互相对得上（例如物料清单里的变体编号都能在变体表里找到）。
+
+### 检查程序
+- 我们只写一份 Python 检查程序 `pruefe_json.py`。它能在终端用，也能被别的 Python 代码调用。
+- 会上说的“用 Python 调我们的 Python 文件”，**前提是网站有 Python 后台**。如果网站只有前端，就要用第 5 节的三种办法之一，倾向于做小服务器（API）。
+- 先等 Lukas 的代码，看清楚再定。周五先交 Python 版。
+
+### 周五交付清单（Drive 文件夹 `Datenerhebung_Uebergabe_v1`）
+- [ ] `datenpaket_beispiel.json`：10 块全有，测试值
+- [ ] `datenpaket_v1.schema.json`：数据约定
+- [ ] `pruefe_json.py`：检查程序，`datenpaket_beispiel.json` 检查必须通过
+- [ ] `LIESMICH.pdf`：一页德语说明
+- [ ] 群消息（第 8 节）
+- [ ] 会上讲清 Yannick 的误会（上面那句），再问第 6 节的问题
+
+### 文档地图（都在仓库 `docs/` 里）
+| 文件 | 干什么用 |
+| --- | --- |
+| `PLAN_KW48-49_CN.md`（本文件） | 这两周做什么、交什么、怎么说、时间表、论文提纲 |
+| `PROTOKOLL_2026-11-24_CN.md` | 24.11. 会议记录和要点 |
+| `PROTOKOLL_2026-11-13_CN.md` | 13.11. 会议记录 |
+| `PROJEKTSTAND.md` | 德语总进度：已定 / 建议 / 待定（同步到 claude.ai 项目） |
+| `AUSFUEHREN_CN.md` | 怎么跑生成器和测试（PowerShell 命令） |
+| `NAECHSTE_SCHRITTE_CN.md` | 早期的下一步清单（以本文件为准） |
+
+### 进度
+- 已完成：字段表、Schema v0.2、Excel 模板、转换器、检查规则、14 个测试变体、70 个测试、20.11. 演讲。
+- 进行中：无（等 26.11. 额度）。
+- 下一步：26.11. 开始做 v1 和交付包。
+
 ## 1. 已经定下的
 
 - 实现组按我们的 ERP 数据块方案来做，实现时发现不需要的再来找我们商量。
