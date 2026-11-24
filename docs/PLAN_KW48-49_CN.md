@@ -1,4 +1,4 @@
-# 计划 KW48–49（2026-11-24 整理，尚未开始执行）
+# 计划 KW48–49（2026-11-24 整理，尚未开始执行；Yu 的额度周四 26.11. 恢复）
 
 依据：24.11. 会议录音（34:15 Yannick：“ERP 那套无所谓，我只需要 JSON……下周五把 JSON 做完，示例数据要够，并按你们的数据块组织”）以及 Yu 在 24.11. 晚上的说明。
 
@@ -51,46 +51,111 @@ Jonas 填 Excel（变体 + 业务数字 + 假设）
 
 先问清楚 Lukas 的网站是哪一种，再决定做不做 API。
 
-## 5. 两次交付的区别
+## 5. 两次交付的区别（更正）
 
-| | 这周五（27.11.）前 | 下周五（04.12.） |
+之前说“这周交现有的测试 JSON”不对。现有的 `varianten.json` 只是一张变体平表，是早期原型时代的东西，只相当于完整数据包里的一小块。实现组如果按它写代码，下周就要重写。
+
+所以**这周交的也必须是完整的 ERP 数据包结构**，和 12 月 4 日的正式版结构完全一样：
+
+```
+datenpaket.json
+├── meta                 版本、SYNTHETIC 标记、生成日期
+├── unternehmen          公司画像（去掉 Strategie、Fertigungsart）
+├── varianten            变体表（就是以前那张平表）
+├── stueckliste          物料清单
+├── arbeitsplan          工艺路线
+├── auftraege            订单
+├── kosten               成本
+├── kunden               客户
+├── kundenanforderungen  客户需求
+└── wettbewerb           竞品
+（strategieprofil 去掉，改在网页上选）
+```
+
+| | 这周五（27.11.） | 12 月 4 日 |
 | --- | --- | --- |
-| 作用 | 实现组开始写代码时有东西可读 | 期末演示用的纸箱例子 |
-| 结构 | 和最终一样：一个 `datenpaket.json`，按数据块组织 | 同左 |
-| 数据 | 现有的 14 个测试变体，ERP 数据块先放少量示例 | Jonas 的 15 个 Rajapack 变体 + 补全的业务数字 + 脚本生成的 ERP 数据块，**每一块都有数据** |
-| 附带 | Schema、`pruefe_json.py`、一页德语说明 | 同左，加假设说明和检查报告 |
+| 文件 | `datenpaket.json` | `datenpaket.json` |
+| 结构 | 上面这 10 块，全部都有 | 完全一样 |
+| 每块里的数据 | 测试值：14 个测试变体，每块填几行能对上的示例（比如每个变体 3–4 行物料清单） | 正式值：Jonas 的 15 个 Rajapack 变体、补全的业务数字、脚本按假设生成的各块数据，行数更多 |
+| 能不能用来写代码 | 能，字段、类型、嵌套和正式版一样 | 直接替换文件即可 |
 
-“完整数据包”的意思就是：每个数据块都要填上数据，而不是只有结构。
+唯一的区别是**里面的数值**，就像同一张表格先填示例、后填真实数据。
+如果实现组周五后提出某块不要或要加字段，我们把版本号升一级（v1 → v1.1）并通知他们，不偷偷改。
 
-## 6. 待问实现组（Yannick、Linus）的问题（先记下，之后再问）
+### 这周交付的内容（Drive 里新建文件夹 `Datenerhebung_Uebergabe_v1`）
 
-1. 一个大 JSON 文件，还是每个数据块一个文件？
-2. 第 2 级的数据块里，真正要用哪几块？（建议：变体、物料清单、成本、客户；工艺路线、订单、竞品可选）
-3. 检查程序怎么接：网站后台是不是 Python？直接调用函数，还是需要我们做 API？
-4. Lukas 的网站代码什么时候放到 Drive 或 Git？
-5. David 的纸箱行业专属页面需不需要额外的数据字段？
+| 文件 | 作用 |
+| --- | --- |
+| `datenpaket_beispiel.json` | 完整结构、测试值的数据包 |
+| `datenpaket_v1.schema.json` | 数据约定：字段、类型、允许值 |
+| `pruefe_json.py` | 网页“一致性检查”按钮用的检查程序 |
+| `LIESMICH.pdf` | 一页德语说明：每块是什么、怎么检查、4 号会换成正式数据 |
 
-## 7. 待发给 Jonas
+### 如果网站是纯前端（没有 Python 后台）
 
-- 给那 15 个 Rajapack 变体补：年销量、价格、利润率、换型成本指数、状态、客户数、最大客户占比。
+不至于完蛋，有三个办法，等看了 Lukas 的代码再选：
+1. **前端直接用 Schema 检查**：Schema 是通用格式，JavaScript 有现成的库（如 Ajv）能直接读我们的 `datenpaket_v1.schema.json` 做检查，不需要 Python。缺点是营收对不对得上这类额外规则不会检查。
+2. **浏览器里跑 Python**（Pyodide）：不用服务器，但加载慢，不推荐。
+3. **小服务器（API）**：网页把 JSON 发给服务器，服务器用我们的 Python 检查后返回结果。
+
+另外，网站要调用 KI，一般也需要一个后台来保存 API 密钥（密钥不能放在纯前端里）。所以他们大概率总要有个后台，到时检查程序可以挂在同一个后台上。这件事等正式版做完再说。
+
+## 6. 交付时顺便问实现组的问题
+
+| # | 中文 | 德语（可直接问） |
+| --- | --- | --- |
+| 1 | 一个大 JSON 文件可以吗，还是每块一个文件？ | Passt euch eine große JSON-Datei, oder lieber eine Datei pro Datenblock? |
+| 2 | 这 10 块里，你们真正要用哪几块？ | Welche der Datenblöcke braucht ihr wirklich? |
+| 3 | 网站有没有后台？是不是 Python？ | Hat die Website ein Backend? Ist das Python? |
+| 4 | 检查程序直接调用函数，还是要我们做接口（API）？ | Ruft ihr unsere Prüfung direkt als Funktion auf, oder braucht ihr eine API? |
+| 5 | Lukas 的网站代码什么时候放到 Drive 或 Git？ | Wann kommt der Website-Code in den Drive oder ins Git? |
+| 6 | David 的纸箱专属页面需不需要额外字段？ | Braucht Davids Kartonagen-Seite zusätzliche Felder in den Daten? |
+
+## 7. 给 Jonas 的任务和消息
+
+任务：
+- 给 15 个 Rajapack 变体补：年销量、价格、利润率、换型成本指数、状态、客户数、最大客户占比。
 - 每个数字写一句假设和理由（论文要用）。
-- 价格按经销商目录价打折换算成出厂价，写明折算方法。
-- 加 2–3 个特殊情况：退市、未来产品、只卖给单一大客户。
-- 截止：下周二或周三，给生成和测试留时间。
+- 目录价是经销商零售价，换算成出厂价，写明方法（比如出厂价 = 目录价的 x %）。
+- 加 2–3 个特殊情况：一个退市、一个未来产品、一个只卖给单一大客户的特殊尺寸。
+- 截止：12 月 1 日（周二）。
 
-## 8. 时间安排
+消息（周四发）：
+
+> Hi Jonas, kurzes Update vom Meeting am Dienstag: Die Umsetzung nimmt unsere Datenblöcke als Grundlage. Bis Freitag 04.12. sollen wir die fertige JSON mit den Kartonagen-Daten liefern.
+> Dafür bräuchte ich von dir bis Dienstag 01.12. deine Excel-Tabelle mit den 15 RAJA-Varianten, ergänzt um: Absatz pro Jahr, Preis, Marge, Rüstkosten-Index, Status, Anzahl Kunden und Anteil des größten Kunden.
+> Wichtig: Schreib bitte zu jeder Zahl kurz auf, wie du darauf kommst. Die Katalogpreise sind Händlerpreise, für unseren Hersteller brauchen wir einen Herstellerpreis, z. B. x % vom Katalogpreis.
+> Und bitte 2–3 Sonderfälle einbauen: eine Variante im Auslauf, eine Zukunftsvariante und eine Sondergröße nur für einen Großkunden.
+> Ich schicke dir am Donnerstag die neue Vorlage (v1). Den Rest (Stückliste, Kosten usw.) erzeugt mein Skript aus deinen Angaben.
+
+中文意思：实现组用我们的数据块；4 号要交纸箱正式数据；请他 12 月 1 日前补全 15 个变体的销量、价格、利润、换型指数、状态、客户数、最大客户占比；每个数字写理由；目录价要换算成出厂价；加 2–3 个特殊情况；周四发新模板 v1；物料清单、成本等由脚本生成。
+
+## 8. 群消息（周五 27.11. 上午，传完 Drive 后发）
+
+> Hi zusammen, für den Start der Umsetzung liegt im Drive der Ordner „Datenerhebung_Uebergabe_v1“:
+> – datenpaket_beispiel.json: ein komplettes Beispiel mit allen Datenblöcken (Unternehmen, Varianten, Stückliste, Arbeitsplan, Aufträge, Kosten, Kunden, Kundenanforderungen, Wettbewerb). Die Werte sind noch Testwerte, die Struktur ist die endgültige.
+> – datenpaket_v1.schema.json: welche Felder es gibt und welche Werte erlaubt sind.
+> – pruefe_json.py: unsere Prüfung für den Button „Konsistenz prüfen“.
+> – LIESMICH.pdf: kurze Erklärung.
+> Die Strategieprofile sind nicht mehr in den Daten, weil man sie in der Oberfläche auswählt.
+> Am 04.12. kommt dieselbe Datei mit den echten Kartonagen-Daten. An der Struktur ändert sich nichts, außer ihr sagt uns, dass etwas fehlt oder überflüssig ist. Ein paar Fragen dazu würde ich gern am Freitag kurz besprechen.
+
+中文意思：Drive 里放了交付文件夹：完整示例数据包（所有数据块，数值是测试值，结构是最终的）、Schema、给“一致性检查”按钮用的检查程序、一页说明；战略画像不在数据里了，改在界面上选；4 号同一个文件换成纸箱正式数据，结构不变，除非他们提出要改；周五会上再问几个问题。
+
+## 8a. 时间安排（额度周四恢复，按此调整）
 
 | 时间 | 做什么 | 谁 |
 | --- | --- | --- |
-| 25.–26.11. | 写 `pruefe_json.py`；把数据包结构改成 v1（去掉战略画像）；用测试数据生成第一版 `datenpaket.json`；写德语说明 | Yu |
-| 25.11. | 给 Jonas 发消息 | Yu |
-| 27.11. 前 | 第一版传到 Drive，群里通知 | Yu |
-| 27.11. | 线上会：问第 6 节的问题 | Yu |
-| 28.11.–01.12. | 流水线：Excel → 检查 → 生成 ERP 数据块 → `datenpaket.json` + 报告 | Yu |
-| 01.–02.12. | Jonas 交补全的 Excel | Jonas |
+| 24.–25.11. | 不开发。读计划；有空看看 Lukas 的网站 | Yu |
+| **26.11.（周四）** | 数据包结构改成 v1（去掉战略画像等）；用测试数据生成完整的 `datenpaket_beispiel.json`；写 `pruefe_json.py`、LIESMICH、新模板 v1；给 Jonas 发消息 | Yu（Claude 做，Yu 检查） |
+| **27.11.（周五）上午** | 传到 Drive，群里发消息 | Yu |
+| 27.11.（周五）会上 | 问第 6 节的问题 | Yu |
+| 28.–30.11. | 流水线：Excel → 检查 → 生成各数据块 → `datenpaket.json` + 报告；按周五的回答调整 | Yu |
+| 01.12.（周二） | Jonas 交补全的 Excel | Jonas |
 | 02.–03.12. | 生成正式数据包，跑全部测试，修问题 | Yu |
-| 04.12. | 正式数据包交到 Drive | Yu、Jonas |
-| 视情况 | 如果网站没有 Python 后台：做检查用的小网络服务（API） | Yu |
+| **04.12.（周五）** | 正式数据包交到 Drive，群里通知 | Yu、Jonas |
+| 之后 | 视网站情况决定检查怎么接（Schema 检查 / API） | Yu |
+| 从 12 月起 | 写论文（见第 9 节） | Yu、Jonas |
 
 ## 9. 论文（占 75%）
 
