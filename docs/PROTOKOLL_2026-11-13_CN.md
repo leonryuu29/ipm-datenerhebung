@@ -42,7 +42,7 @@
 
 ## 5. 人物
 
-- **Michal**：这门课的授课教授。
+- **Michal**：这门课的授课教授，全名 Prof. Dr.-Ing. Michael Fahrig。
 - **Steffen Feld**：负责我们项目的教授（Hettich）。
 
 ## 6. 下一步

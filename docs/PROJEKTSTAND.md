@@ -1,6 +1,6 @@
 # Projektstand – Teilprojekt Datenerhebung
 
-**Stand:** 13.11.2026  
+**Stand:** 24.11.2026  
 **Status-Labels:** `BESCHLOSSEN` (im Team oder mit Betreuer festgelegt) · `VORSCHLAG` (noch abzustimmen) · `OFFEN`
 
 ## 1. Auftrag (Thema 6, Steffen Feld)
@@ -21,7 +21,7 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 | 09.11. | Am Ende lauffähiger Prototyp mit selbst gewählten, fiktiven Daten in kleinem Umfang. | Teammeeting | BESCHLOSSEN |
 | 09.11. | Rollen: Yannick (Projektleitung, Umsetzung), Linus (Umsetzung), Lukas + David (Konzeptentwicklung), Mark (Controlling/Wirtschaftlichkeit), Yu + Jonas (Datenerhebung). Marketing und Fertigungsaufwand entfallen. | Teammeeting; IPM Gruppezuteilung 6.xlsx | BESCHLOSSEN |
 | 09.11. | Testphase mit synthetischen Daten; Struktur an realen ERP-Exporten orientiert, damit reale Daten später austauschbar sind. | Abstimmung Yu | BESCHLOSSEN |
-| 10.11. | Produktfall: fiktiver Kartonagenhersteller mit 3–4 Strategieprofilen. | Aufgabenliste Datenerhebung; Pitch v3 | VORSCHLAG (Freigabe durch Steffen Feld am 20.11. geplant) |
+| 10.11. | Produktfall: fiktiver Kartonagenhersteller mit 3–4 Strategieprofilen. | Aufgabenliste Datenerhebung; Pitch v3; Teammeeting 24.11. | BESCHLOSSEN (Kartonagen-Beispiel wird für die Vorführung verwendet) |
 | 11.11. | Arbeitsteilung Datenerhebung: Jonas fachlich (Produktfall, Strategieprofile, Annahmen, Plausibilität), Yu technisch (Schema, Generator, Validierung, Übergabe). | Zusage Jonas per Chat | BESCHLOSSEN |
 | 11.11. | Jonas trägt bis zum Treffen am 13.11. etwa 10–15 Kartonvarianten und die vier Strategieprofile in die Excel-Vorlage ein; am 13.11. wird die Tabelle in den Prototyp geladen. | Chat Yu/Jonas | BESCHLOSSEN |
 | 11.11. | Feldliste und JSON-Schema v0.1: Stufe 1 = Variantentabelle (sieben Pflichtspalten des Prototyps plus optionale Felder) und Strategieprofile (elf Regler des Prototyps); Stufe 2 = Entwurf der weiteren ERP-Blöcke. | `reports/FELDLISTE_v0.1_DE.pdf`, `schema/` | VORSCHLAG |
@@ -37,6 +37,11 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 | 13.11. | Projektname und Logo: vArIanz – KI-basiertes Variantenmanagement (Konzept). | Teamtreffen 13.11.; `logo.jpeg` | BESCHLOSSEN |
 | 13.11. | Schema v0.2: `Must_Have` und `Bemerkung` aus Variantentabelle, Vorlage und Testdaten entfernt; Beispielzeilen der Vorlage werden über die Kennung `BEISPIEL_…` erkannt. | `generator/felder.py`, `reports/FELDLISTE_v0.2_DE.pdf` | BESCHLOSSEN (folgt aus dem Treffen) |
 | 13.11. | Ein gemeinsamer Datensatz mit vier Strategieprofilen statt eines Datensatzes je Strategie (passt zu Folie 11: gleicher Datensatz, anderes Profil, andere Empfehlung). | Yu | VORSCHLAG |
+| 24.11. | Die Datengrundlage der Umsetzung folgt unserem Datenplan (Feldliste v0.2, ohne `Must_Have` und `Bemerkung`). Weitere Änderungen nur, wenn die Umsetzung etwas anmerkt. | Teammeeting 24.11. (Yannick) | BESCHLOSSEN |
+| 24.11. | Liefergegenstand ist die JSON-Datei mit genügend Beispieldaten, geordnet nach unseren Datenblöcken, fertig bis Freitag 04.12. | Teammeeting 24.11. (Yannick) | BESCHLOSSEN |
+| 24.11. | Was in der Oberfläche gewählt wird (Strategie, Umwelt usw.), steht nicht in der JSON. | Teammeeting 24.11. | BESCHLOSSEN |
+| 24.11. | Die Konsistenzprüfung in der Oberfläche läuft als Python-Skript nach dem Upload; dafür kann unsere Prüfung (`generator/pruefen.py`) verwendet werden. | Teammeeting 24.11. (Yannick) | VORSCHLAG |
+| 24.11. | Gliederung der Doku nach Netzplan/Arbeitspaketen, mit Kapitel Beispieldaten/Datengenerierung; ca. 8 Seiten pro Person, Kennzeichnung der Autoren. | Teammeeting 24.11.; Aufgabenstellung Folie 5 | BESCHLOSSEN (Vorlage OFFEN) |
 
 ## 3. Termine
 
@@ -46,34 +51,38 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 | 11.11., 18:00 | Erste Projektpräsentation per Mail an Prof. Fahrig | Yannick (Integration) |
 | 12.11., 16:00 | One-Pager KW46 | Yannick |
 | 13.11., 09:30 | Teamtreffen in Präsenz (Protokoll: `docs/PROTOKOLL_2026-11-13_CN.md`) | alle |
-| 20.11., mittags | Gespräch mit Michal (Modul) und Steffen Feld vor Ort; jeder stellt seinen Teil vor, eher Fragen als Vortrag | alle |
-| nach Feldabgleich mit dem Konzept | Datenmodell und JSON-Schema v1 | Yu |
-| danach | Datenpaket v1 an Umsetzung | Yu, Jonas |
-| 06.12. | Abschluss Konzeptentwicklung | Konzept |
-| 17.12. | Abschlusspräsentation | alle |
-| 15.01.2027 | Abgabe Hausarbeit (ca. 8 Seiten pro Person) | alle |
+| 20.11., mittags | Gespräch mit Prof. Michael Fahrig (Modul) und Steffen Feld vor Ort; jeder stellt seinen Teil vor, eher Fragen als Vortrag | alle |
+| 24.11., 16:30 | Teammeeting online (Protokoll: `docs/PROTOKOLL_2026-11-24_CN.md`) | alle |
+| 26.11., 16:00 | One-Pager KW48 | Yannick |
+| 27.11. | Arbeitspakete und Meilensteine (Excel) | Mark |
+| 27.11. | Teams-Meeting: Konzept final, Start der Umsetzung; Konzept per Mail mit Screenshots an Prof. Fahrig | Konzept, Yannick, Linus |
+| 04.12. | **JSON mit Beispieldaten fertig** (nach unseren Datenblöcken geordnet) | Yu, Jonas |
+| KW49–50 | Erster Prototyp | Umsetzung |
+| 17.12. | Abschlusspräsentation (ca. 30 Min., gleiche Redeanteile, 25 % der Note) | alle |
+| 15.01.2027 | Abgabe Hausarbeit (ca. 8 Seiten pro Person, 75 % der Note) | alle |
 
 ## 4. Stand der Arbeitspakete
 
-| AP | Stand 13.11. |
+| AP | Stand 24.11. |
 | --- | --- |
-| D1 Mindestfelder | Feldliste v0.1 im Treffen vorgestellt, Rückmeldung positiv. Das Konzept erstellt jetzt eine eigene Fassung; danach Abgleich. |
-| D2 Produktfall und Strategieprofile | Jonas hat 15 Varianten aus dem RAJA-Katalog eingetragen. Pausiert, bis die Felder feststehen. |
-| D3 Datenmodell und JSON-Schema | v0.2 vorhanden (ohne `Must_Have` und `Bemerkung`); v1 nach dem Feldabgleich mit dem Konzept. |
-| D7/D10 Validierung, Integration | Konverter und Prüfregeln vorhanden, 70 Tests für v0.2; im Treffen positiv bewertet. |
-| D8 Testszenarien | Testfallkatalog v0.1 mit acht Fällen (Vorschlag). |
-| D4, D5, D6, D9, D11 | noch nicht begonnen; D6 (Generator für die ERP-Datenblöcke) wartet auf die Felder. |
+| D1 Mindestfelder | Abgeschlossen: Die Umsetzung übernimmt unseren Datenplan (v0.2). |
+| D2 Produktfall und Strategieprofile | Kartonagenfall bestätigt. Jonas hat 15 Varianten aus dem RAJA-Katalog; Geschäftszahlen fehlen noch. Strategieprofile werden in der Oberfläche gewählt, nicht in der JSON. |
+| D3 Datenmodell und JSON-Schema | v0.2; als v1 festschreiben, wenn die JSON fertig ist. |
+| D6/D9 Datenpaket als JSON | Neu mit Termin 04.12.: genügend Beispieldaten, nach Datenblöcken geordnet. |
+| D7/D10 Validierung, Integration | Prüfung und Konverter vorhanden (70 Tests). Kann als Konsistenzprüfung in der Oberfläche dienen. |
+| D8 Testszenarien | Testfallkatalog v0.1; passt zum gewünschten Kartonagen-Beispiel. |
+| D11 Doku | Kapitel Beispieldaten/Datengenerierung, je ca. 8 Seiten Yu und Jonas. |
 
 ## 5. Offene Punkte
 
-1. Felder: Fassung des Konzepts abwarten und abgleichen; welche weiteren subjektiven Felder entfallen (`Bezeichnung`, `Beschreibung`?); `Bemerkung` entfällt sicher.
-2. Bleibt `Hauptkunde_Anteil_Pct` drin? Im Treffen positiv bewertet, Entscheidung beim Konzept.
-3. Ein Datensatz je Strategie oder ein gemeinsamer Datensatz mit vier Profilen (Vorschlag Yu: gemeinsamer Datensatz). Auf Folie 10 steht noch „ein Datensatz je Strategie“.
-4. Analyse je Produktgruppe statt für das ganze Unternehmen (Diskussion im Konzept) – Folgen für die Datenstruktur.
-5. Konzept für die ERP-Anbindung (Schnittstellen, API, Abfragen) – liegt beim Konzept, Datenerhebung liefert die Datenblöcke.
-6. Freigabe des Pilotfalls Kartonagen durch Steffen Feld (20.11.).
+1. Welche Datenblöcke kommen in die JSON vom 04.12.? Yannick: „das ERP-Ding ist egal, nur die JSON“ – Vorschlag: Varianten plus die Blöcke, die die KI für die Empfehlung braucht (Stückliste, Kosten, Kunden), alles in einer Datei.
+2. Geschäftszahlen für Jonas' 15 RAJA-Varianten: Annahmen und Begründung (Jonas).
+3. Regelwerk: Wie soll die KI mit den Datenblöcken umgehen? Noch niemand zugeteilt.
+4. Schnittstelle: Wie wird unsere Prüfung im Backend der Website aufgerufen (Kommandozeile, Funktion, eigene API)?
+5. Vorlage für die Doku: Vorlage der HSBI oder die Doku von Gruppe 2 aus dem letzten Semester (`Gruppe 2 Chatbot HSBI.pdf` im Drive).
+6. Analyse je Produktgruppe statt für das ganze Unternehmen – Folgen für die Datenstruktur.
 7. Klären, ob später reale oder anonymisierte Daten von Steffen Feld möglich sind.
-8. Arbeitszeiten laufend an Mark melden (Projektkosten 100 €/h laut Steffen Feld).
+8. Arbeitszeiten laufend an Mark melden (bis 20.11. gemeldet: ca. 23 h Yu).
 
 ## 6. Quellen
 
@@ -85,3 +94,5 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 - Prototyp der Umsetzung `ki_wrapper_variantenmanagement.html`, Stand 10.11.2026 (Share-Ordner); Kopie für Tests in `tests/prototyp/`.
 - Testprotokoll `tests/TESTPROTOKOLL_2026-11-11.md`.
 - Protokoll Teamtreffen 13.11.2026: `docs/PROTOKOLL_2026-11-13_CN.md`; Aufnahme und Transkript im Projektordner `会议录音（重点看）`.
+- Protokoll Teammeeting 24.11.2026: `docs/PROTOKOLL_2026-11-24_CN.md`.
+- Aufgabenstellung IPM, Folie 5: Bericht mit Management Summary, Vorgehensweise, Ergebnisse der Teilprojekte, Lessons Learned; 25 % Vortrag, 75 % Bericht.
