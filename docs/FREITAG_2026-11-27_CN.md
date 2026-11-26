@@ -1,4 +1,9 @@
-# 周五 27.11. Zoom 状态汇报：准备文件（26.11. 早上整理）
+# 周五 27.11. Zoom 状态汇报：准备文件（26.11. 早上整理，下午更新）
+
+> **26.11. 下午更新**
+> - 技术部分改用 PPT：`praesentation\DATENERHEBUNG_KW48.pptx`（5 页，每页备注里有德语讲稿）。顺序：第 1–3 页讲 → 第 4 页时切到 PowerShell 现场演示（第 4 页本身就是备用截图）→ 第 5 页讲下一步。
+> - Yannick 的 One-Pager KW48 写的是 **M4 Beispieldaten fertig = 02.12.**，不是 04.12.。PPT 已按 02.12. 写。请在群里和 Yannick 确认是哪天。
+> - One-Pager 说 KW49 由 Linus 和 Yannick 做 **Backend**，所以我们的 Python 检查程序可以直接接到后台。
 
 ## 1. 教授的要求
 
@@ -44,7 +49,7 @@
 ### 4. 技术：见第 3 节讲稿
 
 ### 5. 下周计划
-- *Bis 01.12. ergänzt Jonas die echten Kartonagen-Daten. Am 04.12. liefern wir das fertige Datenpaket.*
+- *Bis 01.12. ergänzt Jonas die echten Kartonagen-Daten. Am 02.12. liefern wir das fertige Datenpaket (Meilenstein M4).*
   12 月 1 日前 Jonas 补全纸箱的真实数据，12 月 4 日我们交正式数据包。
 - *Die Umsetzung baut die Website mit dem Beispielpaket weiter und bindet den Prüf-Button an.*
   实现组用示例数据包继续做网站，并接上“检查”按钮。
@@ -72,7 +77,7 @@
 | — | **【演示，见第 4 节】** | |
 | 13 | ★ Diese Prüfung kommt hinter den Button „Konsistenz prüfen“ auf der Website. | ★ 这个检查会接到网站上的“一致性检查”按钮后面。 |
 | 14 | Zur Website selbst sagt Lukas/Yannick gleich etwas. *（或者你转述他们给你的两句话）* | 网站本身的情况，Lukas 或 Yannick 来说。 |
-| 15 | ★ Nächste Schritte: Jonas liefert bis 1.12. die echten Daten, am 4.12. kommt das fertige Datenpaket. | ★ 下一步：Jonas 12 月 1 日交真实数据，12 月 4 日交正式数据包。 |
+| 15 | ★ Nächste Schritte: Jonas liefert bis 1.12. die echten Daten, am 2.12. kommt das fertige Datenpaket (M4). | ★ 下一步：Jonas 12 月 1 日交真实数据，12 月 4 日交正式数据包。 |
 
 ## 3a. 提词卡（演讲时看这个，不看全文）
 

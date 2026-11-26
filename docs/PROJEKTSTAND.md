@@ -56,7 +56,7 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 | 20.11., mittags | Gespräch mit Prof. Michael Fahrig (Modul) und Steffen Feld vor Ort; jeder stellt seinen Teil vor, eher Fragen als Vortrag | alle |
 | 24.11., 16:30 | Teammeeting online (Protokoll: `docs/PROTOKOLL_2026-11-24_CN.md`) | alle |
 | 26.11. | Übergabe Datenpaket v1 (Beispiel) an die Umsetzung, vorgezogen von 27.11. | Yu |
-| 26.11., 16:00 | One-Pager KW48 | Yannick |
+| 26.11. | One-Pager KW48 (v1.0, im Share-Ordner): AP C Beispieldaten 85 %; M4 „Beispieldaten fertig“ = **02.12.** (Abweichung zu 04.12. aus dem Meeting – mit Yannick klären); KW49 Backend durch Linus und Yannick | Yannick |
 | 27.11. | Zoom-Statusrunde mit Prof. Fahrig, 20 Min. je Team: One-Pager, Controlling, Technik, Ausblick; jeder muss jeden Teil vorstellen können (Vorbereitung: `docs/FREITAG_2026-11-27_CN.md`) | alle |
 | 27.11. | Arbeitspakete und Meilensteine (Excel) | Mark |
 | 27.11. | Teams-Meeting: Konzept final, Start der Umsetzung; Konzept per Mail mit Screenshots an Prof. Fahrig | Konzept, Yannick, Linus |
