@@ -1,12 +1,12 @@
 # 周五 27.11. Zoom 状态汇报：准备文件（26.11. 早上整理，下午更新）
 
 > **26.11. 15:30 再更新（见 `docs/LAGE_2026-11-26_CN.md`）**
-> - 全文日期统一成 One-Pager 的 **02.12.**。如果 Yannick 回复说是 04.12.，要改回的地方：PPT 第 5 页、本文件第 2/3/3a/5/7 节。
+> - **16:27 Yannick 在群里确认：04.12. 为准。** 全文和 PPT 已改回 04.12.；Jonas 截止 01.12.（周二）。
 > - PPT 第 3 页标题写“am 26.11. übergeben”：**今天必须把交付包传到 Drive 并发群消息 a**，否则把标题改成“Datenpaket v1 – fertig zur Übergabe”。
 
 > **26.11. 下午更新**
 > - 技术部分改用 PPT：`praesentation\DATENERHEBUNG_KW48.pptx`（5 页，每页备注里有德语讲稿）。顺序：第 1–3 页讲 → 第 4 页时切到 PowerShell 现场演示（第 4 页本身就是备用截图）→ 第 5 页讲下一步。
-> - Yannick 的 One-Pager KW48 写的是 **M4 Beispieldaten fertig = 02.12.**，不是 04.12.。PPT 已按 02.12. 写。请在群里和 Yannick 确认是哪天。
+> - One-Pager KW48 写的 02.12. 是笔误（Yannick 确认）。Mark 指出按 Netzplan 数据包本周就该完成——讲法：结构和示例包本周已交，真实数据 04.12.。
 > - One-Pager 说 KW49 由 Linus 和 Yannick 做 **Backend**，所以我们的 Python 检查程序可以直接接到后台。
 > - 群聊（26.11.）：Yannick 发了 One-Pager，问周五要不要另外准备，认为“每人讲自己的部分”就行。**Mark 周五 11 点前有私事**，已经告诉 Fahrig。如果我们的时段在 11 点前，Controlling 要别人讲，你要能讲第 2 节的 Controlling 要点。Mark 还指出 One-Pager 的周数（按计划现在是 Projektwoche 5，不是 4）和日期可能要改。
 
@@ -54,7 +54,7 @@
 ### 4. 技术：见第 3 节讲稿
 
 ### 5. 下周计划
-- *Bis 01.12. ergänzt Jonas die echten Kartonagen-Daten. Am 02.12. liefern wir das fertige Datenpaket (Meilenstein M4).*
+- *Bis 01.12. ergänzt Jonas die echten Kartonagen-Daten. Am 04.12. liefern wir das fertige Datenpaket mit echten Daten.*
   12 月 1 日前 Jonas 补全纸箱的真实数据，12 月 2 日我们交正式数据包（里程碑 M4）。
 - *Die Umsetzung baut die Website mit dem Beispielpaket weiter und bindet den Prüf-Button an.*
   实现组用示例数据包继续做网站，并接上“检查”按钮。
@@ -84,7 +84,7 @@
 | — | **【演示，见第 4 节】** | |
 | 13 | ★ Diese Prüfung kommt hinter den Button „Konsistenz prüfen“ auf der Website. | ★ 这个检查会接到网站上的“一致性检查”按钮后面。 |
 | 14 | Zur Website selbst sagt die Umsetzung gleich etwas. *（交给实现组的人讲，或者你转述他们给你的两句话）* | 网站本身的情况，由实现组来讲。 |
-| 15 | ★ Nächste Schritte: Jonas liefert bis 1.12. die echten Daten, am 2.12. kommt das fertige Datenpaket (M4). | ★ 下一步：Jonas 12 月 1 日交真实数据，12 月 2 日交正式数据包（里程碑 M4）。 |
+| 15 | ★ Nächste Schritte: Jonas liefert bis 1.12. die echten Daten, am 4.12. kommt das fertige Datenpaket. | ★ 下一步：Jonas 12 月 1 日交真实数据，12 月 4 日交正式数据包。 |
 
 ## 3a. 提词卡（演讲时看这个，不看全文）
 
@@ -102,7 +102,7 @@
 6  [DEMO] OK → 3 Fehler gefunden
 7  Prüfung → Button „Konsistenz prüfen“
 8  Website: Umsetzung
-9  1.12. Jonas echte Daten · 2.12. fertiges Paket (M4)
+9  1.12. Jonas echte Daten · 4.12. fertiges Paket
 ```
 
 ## 4. 演示流程（Zoom 共享屏幕，约 45 秒）
@@ -140,7 +140,7 @@
 
 | 问题（德语） | 回答（德语） | 中文 |
 | --- | --- | --- |
-| Sind das echte Daten? | Noch nicht. Das sind Testdaten, klar als SYNTHETIC markiert. Die echten Kartonagen-Daten kommen am 2.12. | 还不是。这是测试数据，标了 SYNTHETIC。真实的纸箱数据 12 月 2 日到。 |
+| Sind das echte Daten? | Noch nicht. Das sind Testdaten, klar als SYNTHETIC markiert. Die echten Kartonagen-Daten kommen am 4.12. | 还不是。这是测试数据，标了 SYNTHETIC。真实的纸箱数据 12 月 4 日到。 |
 | Woher kommen die echten Daten? | Jonas nimmt Varianten aus einem öffentlichen Katalog von Rajapack und ergänzt Annahmen, z. B. Absatz und Marge. Jede Annahme wird begründet. | Jonas 从 Rajapack 的公开目录选变体，再补充销量、利润等假设，每个假设都写理由。 |
 | Warum JSON? | Die Website und die KI können JSON direkt lesen. Excel ist nur für die Eingabe. | 网站和 KI 能直接读 JSON。Excel 只用来填数据。 |
 | Was prüft die Prüfung genau? | Pflichtfelder, erlaubte Werte, doppelte Kennungen und ob die Blöcke zusammenpassen, zum Beispiel ob jede Variante im Kostenblock auch existiert. | 必填字段、允许的值、重复编号，还有各块是否对得上，比如成本块里的每个变体是不是真的存在。 |
@@ -181,7 +181,7 @@
 
 > Hi zusammen, im Drive liegt jetzt der Ordner „Datenerhebung_Uebergabe_v1“. Darin: ein komplettes Beispiel-Datenpaket (datenpaket_beispiel.json), das Schema, unser Prüfprogramm für den Button „Konsistenz prüfen“ und ein LIESMICH.pdf mit allen Erklärungen.
 > Wichtig: Das ist nicht die kleine JSON aus der Prototyp-Demo. Die war nur der Block „Varianten“. Das Paket hat alle Blöcke. Kernblöcke sind Unternehmen, Varianten, Kunden, Kosten – damit könnt ihr starten. Die anderen Blöcke sind optional.
-> Die Struktur ist die endgültige, die Werte sind noch Testwerte. Am 02.12. kommt dieselbe Datei mit den echten Kartonagen-Daten. Die Strategie ist nicht mehr in den Daten, die wählt man in der Oberfläche.
+> Die Struktur ist die endgültige, die Werte sind noch Testwerte. Am 04.12. kommt dieselbe Datei mit den echten Kartonagen-Daten. Die Strategie ist nicht mehr in den Daten, die wählt man in der Oberfläche.
 > Drei kurze Fragen: Hat die Website ein Backend, und wenn ja, Python? Welche Blöcke braucht ihr wirklich? Und wann kommt der Website-Code in den Drive oder ins Git?
 
 中文意思：交付文件夹已放到 Drive；这不是原型 Demo 里的小 JSON，那个只是“变体”一块；核心块是公司、变体、客户、成本，可以先从这几块开始；结构是最终的，数值是测试值，12 月 2 日换成真实数据；战略在界面上选；最后问三个问题：网站有没有后台、是不是 Python；需要哪些块；网站代码什么时候放上来。
@@ -194,7 +194,7 @@
 
 ### c）给 Jonas（替换计划文件第 7 节，新模板改成用现有模板）
 
-> Hi Jonas, kurzes Update: Die Umsetzung arbeitet mit unseren Datenblöcken. Am 02.12. liefern wir die fertige JSON mit den Kartonagen-Daten.
+> Hi Jonas, kurzes Update: Die Umsetzung arbeitet mit unseren Datenblöcken. Am 04.12. liefern wir die fertige JSON mit den Kartonagen-Daten.
 > Dafür bräuchte ich bis Dienstag 01.12. deine 15 RAJA-Varianten in der Excel-Vorlage (Blatt „Varianten“, die bisherige Vorlage passt weiter), ergänzt um: Absatz pro Jahr, Preis, Marge, Rüstkosten-Index, Status, Anzahl Kunden, Anteil größter Kunde.
 > Bitte zu jeder Zahl kurz aufschreiben, wie du darauf kommst. Die Katalogpreise sind Händlerpreise, wir brauchen einen Herstellerpreis, z. B. x % vom Katalogpreis.
 > Und 2–3 Sonderfälle: eine Variante im Auslauf, eine Zukunftsvariante, eine Sondergröße nur für einen Großkunden.
