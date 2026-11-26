@@ -74,7 +74,28 @@
 | 14 | Zur Website selbst sagt Lukas/Yannick gleich etwas. *（或者你转述他们给你的两句话）* | 网站本身的情况，Lukas 或 Yannick 来说。 |
 | 15 | ★ Nächste Schritte: Jonas liefert bis 1.12. die echten Daten, am 4.12. kommt das fertige Datenpaket. | ★ 下一步：Jonas 12 月 1 日交真实数据，12 月 4 日交正式数据包。 |
 
+## 3a. 提词卡（演讲时看这个，不看全文）
+
+只看关键词，句子自己说。把这张卡放在**摄像头正下方**的小窗口里，眼睛往下看一点点就行，对方看不出来。
+
+```
+1  TP Daten · Jonas fachlich · ich technisch
+2  ZIEL: Daten → Website direkt nutzbar
+3  4 Dinge: Schema · Excel-Vorlage · Prüfung · Tests (84 grün)
+4  Dienstag: Umsetzung nimmt unsere ERP-Blöcke
+5  [BILD] Heute v1 übergeben · Struktur fertig, Testwerte
+   4 Kern: Unternehmen Varianten Kunden Kosten · Rest optional
+   Strategie → Oberfläche
+6  [DEMO] OK → 3 Fehler gefunden
+7  Prüfung → Button „Konsistenz prüfen“
+8  Website: Lukas/Yannick
+9  1.12. Jonas echte Daten · 4.12. fertiges Paket
+```
+
 ## 4. 演示流程（Zoom 共享屏幕，约 45 秒）
+
+**第 0 步（讲到提词卡第 5 行时）**：共享图片 `praesentation\DATENPAKET_V1_DE.png`（会前用“照片”程序打开）。一边指一边说：*„Links das Datenpaket: vier Kernblöcke, dunkel. Dazu optionale Blöcke. Rechts der Ablauf: Excel, Generator, Prüfung, Website.“*（左边是数据包：深色的是四个核心块，另外是可选块；右边是流程：Excel、生成器、检查、网站。）然后切到浏览器，从下面第 1 步继续。
+
 
 ### 会前准备（提前 10 分钟）
 1. 打开 **PowerShell**，按 `Ctrl` + `+` 把字放大三四次（让对方看得清）。
@@ -83,7 +104,7 @@
    cd "T:\新学期\IPM\项目文件\Datenerhebung\ipm-datenerhebung\uebergabe\Datenerhebung_Uebergabe_v1"
    ```
 3. 先清屏：`cls`
-4. 在浏览器（Edge 或 Firefox）里打开 `datenpaket_beispiel.json`：右键 → 打开方式 → 浏览器。浏览器会把 JSON 显示成可以折叠的树。点“全部折叠”，只露出各块的名字。
+4. 把 `datenpaket_beispiel.json` **直接拖进 Edge 浏览器窗口**。浏览器会把 JSON 显示成可以折叠的树。点“全部折叠”，只露出各块的名字。
 5. 关掉其他窗口和通知（微信、邮件）。
 
 ### 演示步骤

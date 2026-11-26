@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#f5f3ee;font-family:"DejaVu Sans",Arial,sans-serif;color:#1b2f3a}
+.w{width:1920px;height:1080px;box-sizing:border-box;padding:56px 70px}
+h1{margin:0 0 6px;font-size:46px}
+.sub{font-size:24px;color:#55666f;margin-bottom:40px}
+.row{display:flex;gap:46px;align-items:flex-start}
+.col h2{font-size:22px;letter-spacing:2px;color:#55666f;margin:0 0 16px}
+.paket{width:760px;background:#fff;border:3px solid #1b2f3a;border-radius:14px;padding:26px}
+.file{font-family:"DejaVu Sans Mono",monospace;font-size:24px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.b{border-radius:10px;padding:14px 18px;font-size:23px}
+.kern{background:#1b2f3a;color:#fff}
+.opt{background:#fff;border:2px dashed #7c8b92;color:#1b2f3a}
+.b small{display:block;font-size:17px;opacity:.8;margin-top:4px}
+.leg{font-size:19px;color:#55666f;margin-top:16px}
+.flow{display:flex;flex-direction:column;gap:12px;width:880px}
+.s{display:flex;align-items:center;gap:18px}
+.n{width:48px;height:48px;border-radius:50%;background:#c9573f;color:#fff;font-weight:bold;font-size:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.box{flex:1;border-radius:12px;padding:14px 20px;font-size:23px;background:#9cc8c3}
+.box.d{background:#1b2f3a;color:#fff}
+.box small{display:block;font-size:17px;opacity:.85;margin-top:3px;font-family:"DejaVu Sans Mono",monospace}
+.ar{margin-left:62px;font-size:24px;color:#7c8b92;line-height:12px}
+.foot{position:absolute;top:1010px;left:70px;font-size:19px;color:#55666f}
+</style></head><body><div class="w">
+<h1>Datenerhebung – Datenpaket v1</h1>
+<div class="sub">Übergabe an die Umsetzung am 26.11. · Struktur endgültig, Werte noch Testwerte · echte Kartonagen-Daten am 04.12.</div>
+<div class="row">
+<div class="col"><h2>EINE DATEI, ALLE ERP-BLÖCKE</h2>
+<div class="paket"><div class="file">datenpaket.json</div>
+<div class="grid">
+<div class="b kern">Unternehmen<small>Profil der Firma</small></div>
+<div class="b kern">Varianten<small>eine Zeile je Karton</small></div>
+<div class="b kern">Kunden<small>Segment, Schlüsselkunde</small></div>
+<div class="b kern">Kosten<small>Material, Rüsten, Lager</small></div>
+<div class="b opt">Stückliste</div>
+<div class="b opt">Arbeitsplan</div>
+<div class="b opt">Aufträge</div>
+<div class="b opt">Kundenanforderungen</div>
+<div class="b opt">Wettbewerb</div>
+<div class="b opt" style="border-color:#c9573f;color:#c9573f">Strategie: nicht in den Daten,<br>Auswahl in der Oberfläche</div>
+</div>
+<div class="leg">■ Kernblock (immer gefüllt) &nbsp;&nbsp; ⬚ optional (bei Bedarf)</div>
+</div></div>
+<div class="col"><h2>ABLAUF</h2><div class="flow">
+<div class="s"><div class="n">1</div><div class="box">Jonas trägt die Varianten in die Excel-Vorlage ein<small>vorlagen/VARIANTEN_VORLAGE</small></div></div>
+<div class="ar">↓</div>
+<div class="s"><div class="n">2</div><div class="box d">Generator erzeugt alle Blöcke<small>generator/datenpaket_erzeugen.py</small></div></div>
+<div class="ar">↓</div>
+<div class="s"><div class="n">3</div><div class="box d">Prüfung: Pflichtfelder, erlaubte Werte, Verweise<small>pruefe_json.py → OK oder Fehlerliste</small></div></div>
+<div class="ar">↓</div>
+<div class="s"><div class="n">4</div><div class="box">Website: Upload + Button „Konsistenz prüfen“<small>Umsetzung (Lukas, Yannick)</small></div></div>
+<div class="ar">↓</div>
+<div class="s"><div class="n">5</div><div class="box">Strategie wählen → KI-Empfehlung<small>Umsetzung</small></div></div>
+</div></div>
+</div>
+<div class="foot">Dunkel = unser Code · Türkis = hier arbeitet ein Mensch oder die Umsetzung · 84 automatische Tests grün · alle Testdaten als SYNTHETIC gekennzeichnet</div>
+</div></body></html>
