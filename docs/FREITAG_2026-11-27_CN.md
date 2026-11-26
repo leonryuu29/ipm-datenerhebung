@@ -1,6 +1,7 @@
 # 周五 27.11. Zoom 状态汇报：准备文件（26.11. 早上整理，下午更新）
 
 > **26.11. 15:30 再更新（见 `docs/LAGE_2026-11-26_CN.md`）**
+> - **21:30**：Lukas 的网站截图（`one-drive(共享接口）/原型1.0/`）：第 1 步 „Daten“ 有 ERP / JSON 上传和 **模拟的** Konsistenzprüfung → 我们的检查程序正好替换它（讲稿第 13 句、PPT 第 4 页已改）。第 3 步战略改成 4 个滑块（Make/Buy、Portfoliobereinigung、Nachhaltigkeit、Losgrößenflexibilität）；Make/Buy 和 Nachhaltigkeit 我们还缺数据 → 会后问实现组。Yannick 希望 02.12. 就能拿到真实数据 → Jonas 截止改为 **30.11.（周一）**，对外说“争取 02.12.，最晚 04.12.”。
 > - **16:27 Yannick 在群里确认：04.12. 为准。** 全文和 PPT 已改回 04.12.；Jonas 截止 01.12.（周二）。
 > - PPT 第 3 页标题写“am 26.11. übergeben”：**今天必须把交付包传到 Drive 并发群消息 a**，否则把标题改成“Datenpaket v1 – fertig zur Übergabe”。
 
@@ -82,7 +83,7 @@
 | 11 | Es gibt vier Kernblöcke: Unternehmen, Varianten, Kunden, Kosten. Dazu optionale Blöcke wie Stückliste und Arbeitsplan. | 有四个核心块：公司、变体、客户、成本；另外有物料清单、工艺路线等可选块。 |
 | 12 | Ich zeige kurz die Prüfung. | 我简单演示一下检查。 |
 | — | **【演示，见第 4 节】** | |
-| 13 | ★ Diese Prüfung kommt hinter den Button „Konsistenz prüfen“ auf der Website. | ★ 这个检查会接到网站上的“一致性检查”按钮后面。 |
+| 13 | ★ Auf der Website gibt es schon das Feld „Konsistenzprüfung“ – im Moment noch simuliert. Unser Prüfprogramm liefert genau diese Ausgabe. | ★ 网站上已经有“一致性检查”栏，现在还是模拟的。我们的检查程序输出的正是这个结果。 |
 | 14 | Zur Website selbst sagt die Umsetzung gleich etwas. *（交给实现组的人讲，或者你转述他们给你的两句话）* | 网站本身的情况，由实现组来讲。 |
 | 15 | ★ Nächste Schritte: Jonas liefert bis 1.12. die echten Daten, am 4.12. kommt das fertige Datenpaket. | ★ 下一步：Jonas 12 月 1 日交真实数据，12 月 4 日交正式数据包。 |
 
@@ -100,7 +101,7 @@
    4 Kern: Unternehmen Varianten Kunden Kosten · Rest optional
    Strategie → Oberfläche
 6  [DEMO] OK → 3 Fehler gefunden
-7  Prüfung → Button „Konsistenz prüfen“
+7  Website: Feld „Konsistenzprüfung“ noch simuliert → unsere Prüfung ersetzt das
 8  Website: Umsetzung
 9  1.12. Jonas echte Daten · 4.12. fertiges Paket
 ```
