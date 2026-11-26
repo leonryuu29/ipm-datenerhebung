@@ -8,6 +8,7 @@
 > - 技术部分改用 PPT：`praesentation\DATENERHEBUNG_KW48.pptx`（5 页，每页备注里有德语讲稿）。顺序：第 1–3 页讲 → 第 4 页时切到 PowerShell 现场演示（第 4 页本身就是备用截图）→ 第 5 页讲下一步。
 > - Yannick 的 One-Pager KW48 写的是 **M4 Beispieldaten fertig = 02.12.**，不是 04.12.。PPT 已按 02.12. 写。请在群里和 Yannick 确认是哪天。
 > - One-Pager 说 KW49 由 Linus 和 Yannick 做 **Backend**，所以我们的 Python 检查程序可以直接接到后台。
+> - 群聊（26.11.）：Yannick 发了 One-Pager，问周五要不要另外准备，认为“每人讲自己的部分”就行。**Mark 周五 11 点前有私事**，已经告诉 Fahrig。如果我们的时段在 11 点前，Controlling 要别人讲，你要能讲第 2 节的 Controlling 要点。Mark 还指出 One-Pager 的周数（按计划现在是 Projektwoche 5，不是 4）和日期可能要改。
 
 ## 1. 教授的要求
 
@@ -75,13 +76,15 @@
 | 7 | Drittens: eine automatische Prüfung. | 第三，自动检查。 |
 | 8 | Viertens: Testdaten und Tests. Aktuell laufen 84 Tests, alle grün. | 第四，测试数据和测试。目前 84 个测试，全部通过。 |
 | 9 | ★ Seit Dienstag ist klar: Die Umsetzung baut auf unseren ERP-Datenblöcken auf. | ★ 从周二起确定了：实现组以我们的 ERP 数据块为基础。 |
-| 10 | ★ Heute haben wir das Datenpaket Version 1 übergeben. Struktur fertig, Werte noch Testwerte. | ★ 今天我们交了数据包 v1。结构定了，数值还是测试值。 |
+| 10 | ★ Gestern haben wir das Datenpaket Version 1 übergeben. Struktur fertig, Werte noch Testwerte. | ★ 昨天我们交了数据包 v1。结构定了，数值还是测试值。 |
+| 10a | Im One-Pager steht Arbeitspaket C bei 85 Prozent. Es fehlen nur noch die echten Kartonagen-Daten von Jonas. | One-Pager 里数据工作包是 85%。只差 Jonas 的真实纸箱数据。 |
+| 10b | ★ Der One-Pager sagt: Schnittstellen früh festlegen. Genau das ist das Datenpaket – die Schnittstelle zwischen Daten und Backend. | ★ One-Pager 说接口要尽早定。数据包就是这个接口：数据和后台之间的接口。 |
 | 11 | Es gibt vier Kernblöcke: Unternehmen, Varianten, Kunden, Kosten. Dazu optionale Blöcke wie Stückliste und Arbeitsplan. | 有四个核心块：公司、变体、客户、成本；另外有物料清单、工艺路线等可选块。 |
 | 12 | Ich zeige kurz die Prüfung. | 我简单演示一下检查。 |
 | — | **【演示，见第 4 节】** | |
 | 13 | ★ Diese Prüfung kommt hinter den Button „Konsistenz prüfen“ auf der Website. | ★ 这个检查会接到网站上的“一致性检查”按钮后面。 |
-| 14 | Zur Website selbst sagt Lukas/Yannick gleich etwas. *（或者你转述他们给你的两句话）* | 网站本身的情况，Lukas 或 Yannick 来说。 |
-| 15 | ★ Nächste Schritte: Jonas liefert bis 1.12. die echten Daten, am 2.12. kommt das fertige Datenpaket (M4). | ★ 下一步：Jonas 12 月 1 日交真实数据，12 月 2 日交正式数据包（M4）。 |
+| 14 | Zur Website selbst sagt die Umsetzung gleich etwas. *（交给实现组的人讲，或者你转述他们给你的两句话）* | 网站本身的情况，由实现组来讲。 |
+| 15 | ★ Nächste Schritte: Jonas liefert bis 1.12. die echten Daten, am 2.12. kommt das fertige Datenpaket (M4). | ★ 下一步：Jonas 12 月 1 日交真实数据，12 月 2 日交正式数据包（里程碑 M4）。 |
 
 ## 3a. 提词卡（演讲时看这个，不看全文）
 
@@ -92,12 +95,13 @@
 2  ZIEL: Daten → Website direkt nutzbar
 3  4 Dinge: Schema · Excel-Vorlage · Prüfung · Tests (84 grün)
 4  Dienstag: Umsetzung nimmt unsere ERP-Blöcke
-5  [BILD] Heute v1 übergeben · Struktur fertig, Testwerte
+5  [BILD] Gestern v1 übergeben · Struktur fertig, Testwerte
+   One-Pager: C = 85 % · fehlt: echte Daten · Datenpaket = Schnittstelle
    4 Kern: Unternehmen Varianten Kunden Kosten · Rest optional
    Strategie → Oberfläche
 6  [DEMO] OK → 3 Fehler gefunden
 7  Prüfung → Button „Konsistenz prüfen“
-8  Website: Lukas/Yannick
+8  Website: Umsetzung
 9  1.12. Jonas echte Daten · 2.12. fertiges Paket (M4)
 ```
 
@@ -146,12 +150,30 @@
 
 听不懂问题时：*„Können Sie die Frage bitte kurz wiederholen?“*（请您再说一遍问题好吗？）
 
-## 6. Zoom 和翻译器
+## 6. 电脑怎么摆：Zoom、PPT、提词、翻译
 
-- **推荐**：电脑开 Zoom（要共享屏幕），**手机开实时翻译放在电脑喇叭旁边**。这样翻译不会出现在共享画面里，也不抢电脑的声音。
-- 共享时**只共享某个窗口**，不要共享整个桌面。这样就算电脑上开着翻译，别人也看不到。
-- 戴耳机的话，手机翻译收不到声音，所以用电脑外放，音量开大一点。
-- 会前 5 分钟用 Zoom 的“测试扬声器和麦克风”试一下。
+只有一个屏幕时，按下面这样设置最稳。
+
+| 东西 | 放在哪 | 别人看得到吗 |
+| --- | --- | --- |
+| Zoom | 电脑 | — |
+| PPT | 电脑，**窗口模式放映**（见下） | 看得到（你共享的就是它） |
+| PowerShell | 电脑，提前打开 | 演示时才共享 |
+| 提词卡（第 3a 节） | **打印出来或手写在一张纸上**，贴在屏幕下边框 | 看不到 |
+| 实时翻译 | **手机**，放在电脑喇叭旁边 | 看不到 |
+
+**PPT 窗口模式放映**：PowerPoint → „Bildschirmpräsentation“ → „Bildschirmpräsentation einrichten“ → 选 „Ansicht durch ein Individuum (Fenster)“ → 确定，再按 F5。PPT 就在一个普通窗口里放映，Zoom 只共享这个窗口。
+
+**为什么不用备注（演讲者视图）**：PPT 的“备注”只在演讲者视图里显示，但演讲者视图要两个屏幕才好用。只有一个屏幕时它会占满全屏，共享出去别人也能看见备注。所以备注只用来**会前练习**，正式讲时看纸上的提词卡。
+
+**为什么不在 VS Code 里看稿**：多开一个窗口，切来切去容易共享错，还要转头看。纸放在屏幕下边，眼睛往下扫一下就行，摄像头几乎看不出来。
+
+**共享切换顺序**：
+1. Zoom → „Bildschirm freigeben“ → 选 PPT 窗口 → 讲第 1–3 页。
+2. 讲到第 4 页时 → Zoom 上方 „Neue Freigabe“ → 选 PowerShell → 跑两条命令。
+3. 再点 „Neue Freigabe“ → 选回 PPT 窗口 → 讲第 5 页 → „Freigabe beenden“。
+
+**翻译**：用电脑外放，不戴耳机，这样手机能听到声音。会前 5 分钟用 Zoom 的“测试扬声器和麦克风”试一下。
 
 ## 7. 今天要发的消息
 
@@ -164,11 +186,11 @@
 
 中文意思：交付文件夹已放到 Drive；这不是原型 Demo 里的小 JSON，那个只是“变体”一块；核心块是公司、变体、客户、成本，可以先从这几块开始；结构是最终的，数值是测试值，12 月 2 日换成真实数据；战略在界面上选；最后问三个问题：网站有没有后台、是不是 Python；需要哪些块；网站代码什么时候放上来。
 
-### b）群消息：周五 Zoom 分工
+### b）群消息：回复 Yannick“周五要不要准备”（改过，26.11. 下午）
 
-> Hi, zu Freitag mit Fahrig: Er ruft spontan Leute auf, also sollte jeder alle Teile kurz erklären können. Vorschlag: One-Pager Yannick, Controlling Mark, Technik ich (Daten) plus Lukas/Yannick zur Website, Ausblick wer will. Lukas/Yannick, schickt ihr mir 2–3 Sätze oder einen Screenshot zum Stand der Website? Ich mache eine kurze Live-Demo der Datenprüfung (ca. 45 Sekunden). Welcher Slot sind wir eigentlich?
+> Zu Freitag: Fahrig ruft spontan auf, also sollte jeder alle Teile kurz erklären können, nicht nur sein eigenes Thema. Für Technik/Daten mache ich ca. 3 Minuten mit 5 Folien und einer kurzen Live-Demo der Datenprüfung. Wer sagt 2–3 Sätze zum Stand der Website? Und welcher Slot sind wir genau? Falls wir vor 11 Uhr dran sind: Wer übernimmt Controlling für Mark?
 
-中文意思：教授会临时点人，所以每个人都要能简单讲每一部分。建议 One-Pager 由 Yannick 讲，Controlling 由 Mark 讲，技术由我讲数据部分，再加 Lukas 或 Yannick 讲网站，展望谁想讲都行。请 Lukas 或 Yannick 给我两三句网站进展或一张截图；我会做一个约 45 秒的数据检查现场演示；问一下我们是哪个时间段。
+中文意思：教授会临时点人，所以每个人都要能简单讲每一部分，不只是自己的。技术和数据部分我讲约 3 分钟，5 页 PPT 加一个数据检查的现场演示。网站进展谁来讲两三句？我们具体是哪个时段？如果在 11 点前，Mark 的 Controlling 谁来替？
 
 ### c）给 Jonas（替换计划文件第 7 节，新模板改成用现有模板）
 
