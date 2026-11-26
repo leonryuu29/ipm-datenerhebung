@@ -1,6 +1,6 @@
 """Konsistenzprüfung für ein Datenpaket (JSON) – Teilprojekt Datenerhebung, IPM Gruppe 6.
 
-Eigenständig: braucht nur Python 3.9+ und das Paket jsonschema (pip install jsonschema)
+Eigenständig: braucht nur Python 3.9+ und jsonschema ab Version 4 (pip install -U "jsonschema>=4")
 und die Schema-Datei im selben Ordner.
 
 Aufruf im Terminal:
@@ -21,7 +21,10 @@ import json
 import sys
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
+try:
+    from jsonschema import Draft202012Validator, FormatChecker
+except ImportError:  # jsonschema fehlt oder ist älter als 4.0
+    sys.exit("Bitte zuerst installieren: pip install -U \"jsonschema>=4\"  (Version 4 oder neuer nötig)")
 
 SCHEMA_DATEIEN = ["datenpaket_v1.schema.json", "datenpaket_v1.0.schema.json"]
 UMSATZ_TOLERANZ_REL = 0.02

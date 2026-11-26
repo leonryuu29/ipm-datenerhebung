@@ -25,7 +25,7 @@ Empfehlung: Startet mit den Kernblöcken. Sagt uns, welche optionalen Blöcke ih
 
 ## Prüfung benutzen
 
-Voraussetzung: Python 3.9+ und `pip install jsonschema`. Schema-Datei im selben Ordner.
+Voraussetzung: Python 3.9+ und `pip install -U "jsonschema>=4"`. Schema-Datei im selben Ordner.
 
 ```
 python pruefe_json.py datenpaket_beispiel.json      -> OK, Exit-Code 0
