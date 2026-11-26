@@ -50,7 +50,7 @@ def main() -> None:
     v = fd.VERSION
     schreibe(SCHEMA_DIR / f"varianten_v{v}.schema.json", fd.schema_varianten())
     schreibe(SCHEMA_DIR / f"strategieprofile_v{v}.schema.json", fd.schema_strategieprofile())
-    schreibe(SCHEMA_DIR / f"datenpaket_v{v}.schema.json", fd.schema_datenpaket())
+    schreibe(SCHEMA_DIR / f"datenpaket_v{fd.DATENPAKET_VERSION}.schema.json", fd.schema_datenpaket())
     schreibe(SCHEMA_DIR / f"felder_v{v}.json", feldliste())
 
 

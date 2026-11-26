@@ -1,6 +1,6 @@
 # Projektstand – Teilprojekt Datenerhebung
 
-**Stand:** 24.11.2026  
+**Stand:** 26.11.2026  
 **Status-Labels:** `BESCHLOSSEN` (im Team oder mit Betreuer festgelegt) · `VORSCHLAG` (noch abzustimmen) · `OFFEN`
 
 ## 1. Auftrag (Thema 6, Steffen Feld)
@@ -41,6 +41,8 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 | 24.11. | Liefergegenstand ist die JSON-Datei mit genügend Beispieldaten, geordnet nach unseren Datenblöcken, fertig bis Freitag 04.12. | Teammeeting 24.11. (Yannick) | BESCHLOSSEN |
 | 24.11. | Was in der Oberfläche gewählt wird (Strategie, Umwelt usw.), steht nicht in der JSON. | Teammeeting 24.11. | BESCHLOSSEN |
 | 24.11. | Die Konsistenzprüfung in der Oberfläche läuft als Python-Skript nach dem Upload; dafür kann unsere Prüfung (`generator/pruefen.py`) verwendet werden. | Teammeeting 24.11. (Yannick) | VORSCHLAG |
+| 26.11. | Datenpaket v1.0 übergeben: ein JSON mit allen ERP-Blöcken, Struktur endgültig, Werte SYNTHETIC. Kernblöcke (Pflicht): unternehmen, varianten, kunden, kosten; optional: stueckliste, arbeitsplan, auftraege, kundenanforderungen, wettbewerb. Ohne Strategieprofil; `Strategie` und `Fertigungsart` aus `unternehmen` entfernt. | `uebergabe/Datenerhebung_Uebergabe_v1/`, Yu | VORSCHLAG (Bestätigung durch Umsetzung OFFEN) |
+| 26.11. | Konsistenzprüfung als eigenständiges Skript `pruefe_json.py` (Kommandozeile und Funktion `pruefe()`), prüft Schema, eindeutige Kennungen und Verweise zwischen Blöcken. | Yu | VORSCHLAG |
 | 24.11. | Gliederung der Doku nach Netzplan/Arbeitspaketen, mit Kapitel Beispieldaten/Datengenerierung; ca. 8 Seiten pro Person, Kennzeichnung der Autoren. | Teammeeting 24.11.; Aufgabenstellung Folie 5 | BESCHLOSSEN (Vorlage OFFEN) |
 
 ## 3. Termine
@@ -53,7 +55,9 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 | 13.11., 09:30 | Teamtreffen in Präsenz (Protokoll: `docs/PROTOKOLL_2026-11-13_CN.md`) | alle |
 | 20.11., mittags | Gespräch mit Prof. Michael Fahrig (Modul) und Steffen Feld vor Ort; jeder stellt seinen Teil vor, eher Fragen als Vortrag | alle |
 | 24.11., 16:30 | Teammeeting online (Protokoll: `docs/PROTOKOLL_2026-11-24_CN.md`) | alle |
+| 26.11. | Übergabe Datenpaket v1 (Beispiel) an die Umsetzung, vorgezogen von 27.11. | Yu |
 | 26.11., 16:00 | One-Pager KW48 | Yannick |
+| 27.11. | Zoom-Statusrunde mit Prof. Fahrig, 20 Min. je Team: One-Pager, Controlling, Technik, Ausblick; jeder muss jeden Teil vorstellen können (Vorbereitung: `docs/FREITAG_2026-11-27_CN.md`) | alle |
 | 27.11. | Arbeitspakete und Meilensteine (Excel) | Mark |
 | 27.11. | Teams-Meeting: Konzept final, Start der Umsetzung; Konzept per Mail mit Screenshots an Prof. Fahrig | Konzept, Yannick, Linus |
 | 04.12. | **JSON mit Beispieldaten fertig** (nach unseren Datenblöcken geordnet) | Yu, Jonas |
@@ -67,15 +71,15 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 | --- | --- |
 | D1 Mindestfelder | Abgeschlossen: Die Umsetzung übernimmt unseren Datenplan (v0.2). |
 | D2 Produktfall und Strategieprofile | Kartonagenfall bestätigt. Jonas hat 15 Varianten aus dem RAJA-Katalog; Geschäftszahlen fehlen noch. Strategieprofile werden in der Oberfläche gewählt, nicht in der JSON. |
-| D3 Datenmodell und JSON-Schema | v0.2; als v1 festschreiben, wenn die JSON fertig ist. |
-| D6/D9 Datenpaket als JSON | Neu mit Termin 04.12.: genügend Beispieldaten, nach Datenblöcken geordnet. |
-| D7/D10 Validierung, Integration | Prüfung und Konverter vorhanden (70 Tests). Kann als Konsistenzprüfung in der Oberfläche dienen. |
+| D3 Datenmodell und JSON-Schema | Datenpaket v1.0 (`schema/datenpaket_v1.0.schema.json`); Variantentabelle für Prototyp und Excel-Vorlage bleibt v0.2. |
+| D6/D9 Datenpaket als JSON | Beispielpaket v1.0 mit 14 Testvarianten übergeben (26.11.). Echte Kartonagen-Daten bis 04.12. |
+| D7/D10 Validierung, Integration | `pruefe_json.py` für den Button „Konsistenz prüfen“; 84 Tests grün. Anbindung an die Website OFFEN. |
 | D8 Testszenarien | Testfallkatalog v0.1; passt zum gewünschten Kartonagen-Beispiel. |
 | D11 Doku | Kapitel Beispieldaten/Datengenerierung, je ca. 8 Seiten Yu und Jonas. |
 
 ## 5. Offene Punkte
 
-1. Welche Datenblöcke kommen in die JSON vom 04.12.? Yannick: „das ERP-Ding ist egal, nur die JSON“ – Vorschlag: Varianten plus die Blöcke, die die KI für die Empfehlung braucht (Stückliste, Kosten, Kunden), alles in einer Datei.
+1. (Teilweise gelöst 26.11.: alle Blöcke, Kern/optional.) Welche optionalen Blöcke braucht die Umsetzung wirklich? Yannick: „das ERP-Ding ist egal, nur die JSON“ – Vorschlag: Varianten plus die Blöcke, die die KI für die Empfehlung braucht (Stückliste, Kosten, Kunden), alles in einer Datei.
 2. Geschäftszahlen für Jonas' 15 RAJA-Varianten: Annahmen und Begründung (Jonas).
 3. Regelwerk: Wie soll die KI mit den Datenblöcken umgehen? Noch niemand zugeteilt.
 4. Schnittstelle: Wie wird unsere Prüfung im Backend der Website aufgerufen (Kommandozeile, Funktion, eigene API)?

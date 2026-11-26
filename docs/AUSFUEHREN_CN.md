@@ -85,6 +85,25 @@ python -m venv .venv
 
 有错误时只写检查报告 `pruefbericht.txt`，不生成 CSV 和 JSON。没错误时生成的 `varianten.json` 就是要上传到原型的文件。
 
+## 4a. 数据包 v1（26.11. 新增）
+
+在仓库根目录：
+
+```
+.venv\Scripts\python generator\schema_erzeugen.py
+.venv\Scripts\python generator\datenpaket_erzeugen.py
+```
+
+第二条会生成 `data\synthetic\datenpaket_v1.0\datenpaket_beispiel.json`，并更新交付文件夹 `uebergabe\Datenerhebung_Uebergabe_v1\`。
+
+检查一个数据包：
+
+```
+.venv\Scripts\python generator\pruefe_json.py uebergabe\Datenerhebung_Uebergabe_v1\datenpaket_beispiel.json
+```
+
+结果是 `OK`（退出码 0）或者错误清单（退出码 1）。
+
 ## 5. 跑完以后 git 显示很多改动
 
 正常。生成器和测试会重新写文件，Windows 下换行符和截图会变，内容一般没变。不想保留就还原：

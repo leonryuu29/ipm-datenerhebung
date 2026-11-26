@@ -593,43 +593,6 @@
           "beschreibung_cn": "生产基地数量。"
         },
         {
-          "name": "Strategie",
-          "pflicht": true,
-          "typ": "string",
-          "einheit": "",
-          "erlaubte_werte": [
-            "Massenproduzent",
-            "Kostenführer",
-            "Innovationsführer",
-            "Nischenanbieter"
-          ],
-          "minimum": null,
-          "maximum": null,
-          "beispiel": "Massenproduzent",
-          "herkunft": "Erweiterung",
-          "prototyp_id": null,
-          "beschreibung": "Strategische Ausrichtung.",
-          "beschreibung_cn": "战略方向。"
-        },
-        {
-          "name": "Fertigungsart",
-          "pflicht": true,
-          "typ": "string",
-          "einheit": "",
-          "erlaubte_werte": [
-            "ATO",
-            "MTS",
-            "ETO"
-          ],
-          "minimum": null,
-          "maximum": null,
-          "beispiel": "MTS",
-          "herkunft": "Erweiterung",
-          "prototyp_id": null,
-          "beschreibung": "Vorherrschende Fertigungsart.",
-          "beschreibung_cn": "主要生产方式。"
-        },
-        {
           "name": "Kernmaerkte",
           "pflicht": false,
           "typ": "string",

@@ -1,0 +1,601 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/leonryuu29/ipm-datenerhebung/schema/datenpaket_v1.0.schema.json",
+  "title": "Datenpaket Variantenmanagement v1.0",
+  "description": "Ein Datenpaket je Unternehmen. Kernblöcke (Pflicht): unternehmen, varianten, kunden, kosten. Optionale Blöcke: stueckliste, arbeitsplan, auftraege, kundenanforderungen, wettbewerb. Die Strategie ist nicht Teil der Daten, sie wird in der Oberfläche gewählt.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "Angaben zur Datei selbst.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "kennzeichnung": {
+          "enum": [
+            "SYNTHETIC",
+            "REFERENZ"
+          ],
+          "description": "SYNTHETIC = erfundene Daten, REFERENZ = aus öffentlichen Quellen abgeleitet."
+        },
+        "erzeugt_am": {
+          "type": "string",
+          "format": "date"
+        },
+        "seed": {
+          "type": "integer",
+          "description": "Startwert des Generators für die Reproduzierbarkeit."
+        },
+        "beschreibung": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kennzeichnung",
+        "erzeugt_am"
+      ],
+      "additionalProperties": false
+    },
+    "unternehmen": {
+      "type": "object",
+      "properties": {
+        "Unternehmen_ID": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+          "minLength": 1,
+          "description": "Kennung des Unternehmens."
+        },
+        "Name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name des fiktiven Unternehmens."
+        },
+        "Branche": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Branche."
+        },
+        "Umsatz_Mio_EUR": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Jahresumsatz. Einheit: Mio. EUR."
+        },
+        "Mitarbeitende": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Anzahl Mitarbeitende."
+        },
+        "Standorte": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Anzahl Produktionsstandorte."
+        },
+        "Kernmaerkte": {
+          "type": "string",
+          "description": "Wichtigste Märkte oder Kundensegmente, durch | getrennt."
+        }
+      },
+      "required": [
+        "Unternehmen_ID",
+        "Name",
+        "Branche",
+        "Umsatz_Mio_EUR",
+        "Mitarbeitende"
+      ],
+      "additionalProperties": false,
+      "description": "Kernblock. Stammdaten des fiktiven Unternehmens."
+    },
+    "varianten": {
+      "type": "array",
+      "description": "Kernblock. Eine Zeile je Produktvariante, nur objektive Produktinformationen. Die ersten sechs Felder sind Pflicht; die übrigen Felder sind optional.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Variante": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Eindeutige Kennung der Variante. Nur Buchstaben, Ziffern, _ . - (kein Komma, kein Semikolon, kein Leerzeichen)."
+          },
+          "Umsatz_TEUR": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Jahresumsatz der Variante. Einheit: Tsd. EUR / Jahr."
+          },
+          "Marge_Pct": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100,
+            "description": "Deckungsbeitrag in Prozent vom Umsatz. Einheit: %."
+          },
+          "Absatz_Stk": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Verkaufte Menge pro Jahr. Einheit: Stück / Jahr."
+          },
+          "Ruestkosten_Index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Rüstaufwand der Variante relativ zum Standard: 1 = sehr gering, 10 = sehr hoch. Einheit: 1-10."
+          },
+          "Status": {
+            "type": "string",
+            "enum": [
+              "Standard",
+              "Sonderlocke",
+              "Auslauf",
+              "Zukunft"
+            ],
+            "description": "Lebenszyklus-Status. Der Prototyp wertet 'Auslauf' und 'Zukunft' gesondert aus."
+          },
+          "Bezeichnung": {
+            "type": "string",
+            "description": "Lesbarer Name der Variante."
+          },
+          "FEFCO_Typ": {
+            "type": "string",
+            "pattern": "^\\d{4}$",
+            "description": "Konstruktionstyp nach FEFCO-Code (vier Ziffern)."
+          },
+          "Laenge_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Innenmaß Länge. Einheit: mm."
+          },
+          "Breite_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Innenmaß Breite. Einheit: mm."
+          },
+          "Hoehe_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Innenmaß Höhe. Einheit: mm."
+          },
+          "Wellenart": {
+            "type": "string",
+            "enum": [
+              "E",
+              "B",
+              "C",
+              "EB",
+              "BC"
+            ],
+            "description": "Wellpappenqualität."
+          },
+          "Druck": {
+            "type": "string",
+            "enum": [
+              "ohne",
+              "1-farbig",
+              "2-farbig",
+              "4-farbig"
+            ],
+            "description": "Bedruckung."
+          },
+          "Preis_EUR": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Durchschnittlicher Verkaufspreis je Stück. Dient der Plausibilitätsprüfung: Umsatz_TEUR ≈ Absatz_Stk × Preis_EUR / 1000. Einheit: EUR / Stück."
+          },
+          "Anzahl_Kunden": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Anzahl der Kunden, die die Variante im Jahr gekauft haben."
+          },
+          "Hauptkunde_Anteil_Pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Anteil des größten Kunden am Umsatz der Variante. Hoher Wert = Abhängigkeit von einem Kunden. Einheit: %."
+          },
+          "Variantenbildung_Schritt": {
+            "type": "string",
+            "enum": [
+              "Wellpappe",
+              "Zuschnitt",
+              "Druck",
+              "Stanzen",
+              "Kleben",
+              "Konfektionierung"
+            ],
+            "description": "Prozessschritt, in dem die Variante entsteht (Variantenbildungspunkt). Später = besser."
+          },
+          "Referenz_Artikelnr": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "description": "Artikelnummer des öffentlichen Katalogprodukts, an dem sich Maße und Ausführung orientieren. Quelle und Abrufdatum stehen in data/reference."
+          }
+        },
+        "required": [
+          "Variante",
+          "Umsatz_TEUR",
+          "Marge_Pct",
+          "Absatz_Stk",
+          "Ruestkosten_Index",
+          "Status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "stueckliste": {
+      "type": "array",
+      "description": "Optionaler Block. Eine Zeile je Komponente einer Variante.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Variante": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Verweis auf die Variante."
+          },
+          "Position": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Positionsnummer."
+          },
+          "Komponente_ID": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Kennung der Komponente."
+          },
+          "Komponente": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Bezeichnung der Komponente."
+          },
+          "Menge": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Einsatzmenge je Stück."
+          },
+          "Einheit": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Mengeneinheit."
+          },
+          "Gleichteil": {
+            "type": "boolean",
+            "description": "Komponente wird in mehreren Varianten verwendet."
+          },
+          "Kosten_EUR_je_Einheit": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Einstandspreis je Einheit. Einheit: EUR."
+          }
+        },
+        "required": [
+          "Variante",
+          "Position",
+          "Komponente_ID",
+          "Komponente",
+          "Menge",
+          "Einheit",
+          "Gleichteil"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "arbeitsplan": {
+      "type": "array",
+      "description": "Optionaler Block. Eine Zeile je Prozessschritt einer Variante. Zeigt, wo die Variante entsteht.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Variante": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Verweis auf die Variante."
+          },
+          "Schritt_Nr": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Reihenfolge des Schritts."
+          },
+          "Prozessschritt": {
+            "type": "string",
+            "enum": [
+              "Wellpappe",
+              "Zuschnitt",
+              "Druck",
+              "Stanzen",
+              "Kleben",
+              "Konfektionierung"
+            ],
+            "description": "Art des Prozessschritts."
+          },
+          "Arbeitsplatz": {
+            "type": "string",
+            "description": "Maschine oder Arbeitsplatz."
+          },
+          "Ruestzeit_min": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Rüstzeit je Auftrag. Einheit: min."
+          },
+          "Stueckzeit_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Bearbeitungszeit je Stück. Einheit: s."
+          },
+          "Variantenbildend": {
+            "type": "boolean",
+            "description": "In diesem Schritt entsteht die Variante (Variantenbildungspunkt)."
+          }
+        },
+        "required": [
+          "Variante",
+          "Schritt_Nr",
+          "Prozessschritt",
+          "Ruestzeit_min",
+          "Stueckzeit_s",
+          "Variantenbildend"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "auftraege": {
+      "type": "array",
+      "description": "Optionaler Block. Eine Zeile je Auftragsposition. Grundlage für Absatz, Umsatz und Kundenstruktur.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Auftrag_ID": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Kennung des Auftrags."
+          },
+          "Datum": {
+            "type": "string",
+            "format": "date",
+            "description": "Auftragsdatum."
+          },
+          "Kunde_ID": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Verweis auf den Kunden."
+          },
+          "Variante": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Verweis auf die Variante."
+          },
+          "Menge_Stk": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Bestellte Menge. Einheit: Stück."
+          },
+          "Preis_EUR_je_Stk": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Verkaufspreis je Stück. Einheit: EUR."
+          }
+        },
+        "required": [
+          "Auftrag_ID",
+          "Datum",
+          "Kunde_ID",
+          "Variante",
+          "Menge_Stk",
+          "Preis_EUR_je_Stk"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "kosten": {
+      "type": "array",
+      "description": "Kernblock. Kostenbestandteile je Variante; daraus ergeben sich Marge und Rüstkosten-Index.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Variante": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Verweis auf die Variante."
+          },
+          "Materialkosten_EUR_je_Stk": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Materialkosten je Stück. Einheit: EUR."
+          },
+          "Fertigungskosten_EUR_je_Stk": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Variable Fertigungskosten je Stück. Einheit: EUR."
+          },
+          "Ruestkosten_EUR_je_Auftrag": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Rüstkosten je Fertigungsauftrag. Einheit: EUR."
+          },
+          "Lagerkosten_EUR_je_Jahr": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Lagerhaltungskosten pro Jahr. Einheit: EUR."
+          },
+          "Komplexitaetskosten_EUR_je_Jahr": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Variantenabhängige Gemeinkosten (Stammdaten, Planung, Werkzeuge). Einheit: EUR."
+          }
+        },
+        "required": [
+          "Variante",
+          "Materialkosten_EUR_je_Stk",
+          "Fertigungskosten_EUR_je_Stk",
+          "Ruestkosten_EUR_je_Auftrag"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "kunden": {
+      "type": "array",
+      "description": "Kernblock. Eine Zeile je Kunde.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Kunde_ID": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Kennung des Kunden."
+          },
+          "Segment": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Kundensegment."
+          },
+          "Schluesselkunde": {
+            "type": "boolean",
+            "description": "Strategisch wichtiger Kunde."
+          },
+          "Kernmarkt": {
+            "type": "boolean",
+            "description": "Kunde gehört zu einem Kernmarkt."
+          }
+        },
+        "required": [
+          "Kunde_ID",
+          "Segment",
+          "Schluesselkunde",
+          "Kernmarkt"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "kundenanforderungen": {
+      "type": "array",
+      "description": "Optionaler Block. Gewünschte Merkmalsausprägungen der Kunden.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Kunde_ID": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]*$",
+            "minLength": 1,
+            "description": "Verweis auf den Kunden."
+          },
+          "Merkmal": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Produktmerkmal."
+          },
+          "Auspraegung": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Gewünschte Ausprägung."
+          },
+          "Prioritaet": {
+            "type": "string",
+            "enum": [
+              "Muss",
+              "Soll",
+              "Kann"
+            ],
+            "description": "Verbindlichkeit der Anforderung."
+          },
+          "Haeufigkeit_pro_Jahr": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Wie oft die Anforderung im Jahr auftritt."
+          }
+        },
+        "required": [
+          "Kunde_ID",
+          "Merkmal",
+          "Auspraegung",
+          "Prioritaet"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "wettbewerb": {
+      "type": "array",
+      "description": "Optionaler Block. Öffentlich recherchierte Katalogdaten. Jede Zeile braucht Quelle und Abrufdatum.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Wettbewerber": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name des Anbieters."
+          },
+          "Produkt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Produktbezeichnung laut Katalog."
+          },
+          "FEFCO_Typ": {
+            "type": "string",
+            "pattern": "^\\d{4}$",
+            "description": "Konstruktionstyp, falls angegeben."
+          },
+          "Laenge_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Innenmaß Länge. Einheit: mm."
+          },
+          "Breite_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Innenmaß Breite. Einheit: mm."
+          },
+          "Hoehe_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Innenmaß Höhe. Einheit: mm."
+          },
+          "Wellenart": {
+            "type": "string",
+            "enum": [
+              "E",
+              "B",
+              "C",
+              "EB",
+              "BC"
+            ],
+            "description": "Wellpappenqualität, falls angegeben."
+          },
+          "Quelle_URL": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Adresse der Fundstelle."
+          },
+          "Abrufdatum": {
+            "type": "string",
+            "format": "date",
+            "description": "Datum des Abrufs."
+          }
+        },
+        "required": [
+          "Wettbewerber",
+          "Produkt",
+          "Quelle_URL",
+          "Abrufdatum"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "unternehmen",
+    "varianten",
+    "kunden",
+    "kosten"
+  ],
+  "additionalProperties": false
+}

@@ -21,7 +21,8 @@ SCHEMAS = {
 def test_schema_ist_gueltig_und_datei_aktuell(name):
     schema = SCHEMAS[name]()
     Draft202012Validator.check_schema(schema)
-    datei = WURZEL / "schema" / f"{name}_v{fd.VERSION}.schema.json"
+    version = fd.DATENPAKET_VERSION if name == "datenpaket" else fd.VERSION
+    datei = WURZEL / "schema" / f"{name}_v{version}.schema.json"
     assert json.loads(datei.read_text(encoding="utf-8")) == schema, "schema/ ist veraltet: generator/schema_erzeugen.py ausführen"
 
 
@@ -51,15 +52,13 @@ def test_technischer_testdatensatz_ist_fehlerfrei():
     assert pruefen.pruefe_strategieprofile(testdaten.strategieprofile()) == ([], [])
 
 
-def test_datenpaket_stufe1_wird_angenommen():
-    paket = {
-        "meta": {"schema_version": fd.VERSION, "kennzeichnung": "SYNTHETIC", "erzeugt_am": "2026-11-11"},
-        "strategieprofil": testdaten.strategieprofile()[0],
-        "varianten": testdaten.varianten(),
-    }
-    assert list(Draft202012Validator(fd.schema_datenpaket(), format_checker=FormatChecker()).iter_errors(paket)) == []
-    paket["meta"]["kennzeichnung"] = "REAL"
-    assert list(Draft202012Validator(fd.schema_datenpaket()).iter_errors(paket)) != []
+def test_datenpaket_ohne_strategie():
+    """Treffen 24.11.: Strategie wird in der Oberfläche gewählt, nicht in den Daten."""
+    schema = fd.schema_datenpaket()
+    assert "strategieprofil" not in schema["properties"]
+    assert "Strategie" not in schema["properties"]["unternehmen"]["properties"]
+    assert "Fertigungsart" not in schema["properties"]["unternehmen"]["properties"]
+    assert schema["required"] == ["meta", "unternehmen", "varianten", "kunden", "kosten"]
 
 
 FEHLERFAELLE = {

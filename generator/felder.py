@@ -19,6 +19,13 @@ VERSION = "0.2"
 STAND = "2026-11-13"
 KENNZEICHNUNG = "SYNTHETIC"
 
+# Datenpaket für die Umsetzung (seit 26.11.): eigene Version, unabhängig von der Prototyp-Stufe v0.2.
+# Strategieprofile gehören nicht mehr in die Daten – die Strategie wählt man in der Oberfläche.
+DATENPAKET_VERSION = "1.0"
+DATENPAKET_STAND = "2026-11-26"
+KERNBLOECKE = ["unternehmen", "varianten", "kunden", "kosten"]
+OPTIONALE_BLOECKE = ["stueckliste", "arbeitsplan", "auftraege", "kundenanforderungen", "wettbewerb"]
+
 STRATEGIEN = ["Massenproduzent", "Kostenführer", "Innovationsführer", "Nischenanbieter"]
 STATUS = ["Standard", "Sonderlocke", "Auslauf", "Zukunft"]
 WELLENARTEN = ["E", "B", "C", "EB", "BC"]
@@ -165,8 +172,6 @@ UNTERNEHMEN = dict(
         F("Umsatz_Mio_EUR", "number", "Jahresumsatz.", "年营收。", pflicht=True, einheit="Mio. EUR", beispiel=18.5, min=0),
         F("Mitarbeitende", "integer", "Anzahl Mitarbeitende.", "员工数。", pflicht=True, beispiel=120, min=1),
         F("Standorte", "integer", "Anzahl Produktionsstandorte.", "生产基地数量。", beispiel=1, min=1),
-        F("Strategie", "string", "Strategische Ausrichtung.", "战略方向。", pflicht=True, beispiel="Massenproduzent", enum=STRATEGIEN),
-        F("Fertigungsart", "string", "Vorherrschende Fertigungsart.", "主要生产方式。", pflicht=True, beispiel="MTS", enum=ENTKOPPLUNG),
         F("Kernmaerkte", "string", "Wichtigste Märkte oder Kundensegmente, durch | getrennt.", "最重要的市场或客户群，用 | 分隔。",
           beispiel="E-Commerce|Lebensmittel"),
     ],
@@ -344,13 +349,15 @@ def schema_strategieprofile() -> dict:
 
 
 def schema_datenpaket() -> dict:
-    """Entwurf des vollständigen Datenpakets (Stufe 2)."""
+    """Vollständiges Datenpaket v1.0 für die Umsetzung (ohne Strategieprofil)."""
     props = {
         "meta": {
             "type": "object",
+            "description": "Angaben zur Datei selbst.",
             "properties": {
-                "schema_version": {"const": VERSION},
-                "kennzeichnung": {"const": KENNZEICHNUNG, "description": "Alle erfundenen Daten sind als SYNTHETIC gekennzeichnet."},
+                "schema_version": {"const": DATENPAKET_VERSION},
+                "kennzeichnung": {"enum": [KENNZEICHNUNG, "REFERENZ"],
+                                  "description": "SYNTHETIC = erfundene Daten, REFERENZ = aus öffentlichen Quellen abgeleitet."},
                 "erzeugt_am": {"type": "string", "format": "date"},
                 "seed": {"type": "integer", "description": "Startwert des Generators für die Reproduzierbarkeit."},
                 "beschreibung": {"type": "string"},
@@ -358,20 +365,22 @@ def schema_datenpaket() -> dict:
             "required": ["schema_version", "kennzeichnung", "erzeugt_am"],
             "additionalProperties": False,
         },
-        "unternehmen": zeilen_schema(UNTERNEHMEN),
-        "strategieprofil": zeilen_schema(STRATEGIEPROFILE),
-        "varianten": {"type": "array", "minItems": 1, "items": zeilen_schema(VARIANTEN)},
+        "unternehmen": dict(zeilen_schema(UNTERNEHMEN), description="Kernblock. " + UNTERNEHMEN["de"]),
     }
-    for b in (STUECKLISTE, ARBEITSPLAN, AUFTRAEGE, KOSTEN, KUNDEN, KUNDENANFORDERUNGEN, WETTBEWERB):
-        props[b["id"]] = {"type": "array", "items": zeilen_schema(b)}
+    for b in (VARIANTEN, STUECKLISTE, ARBEITSPLAN, AUFTRAEGE, KOSTEN, KUNDEN, KUNDENANFORDERUNGEN, WETTBEWERB):
+        art = "Kernblock" if b["id"] in KERNBLOECKE else "Optionaler Block"
+        props[b["id"]] = {"type": "array", "description": f"{art}. {b['de']}", "items": zeilen_schema(b)}
+        if b["id"] in KERNBLOECKE:
+            props[b["id"]]["minItems"] = 1
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$id": BASIS_URL + f"datenpaket_v{VERSION}.schema.json",
-        "title": f"Datenpaket Variantenmanagement v{VERSION} (Entwurf)",
-        "description": "Ein Datenpaket je Unternehmen und Strategieprofil. Stufe 1: meta, strategieprofil, varianten. "
-                       "Stufe 2 (Entwurf, noch abzustimmen): übrige Blöcke.",
+        "$id": BASIS_URL + f"datenpaket_v{DATENPAKET_VERSION}.schema.json",
+        "title": f"Datenpaket Variantenmanagement v{DATENPAKET_VERSION}",
+        "description": "Ein Datenpaket je Unternehmen. Kernblöcke (Pflicht): " + ", ".join(KERNBLOECKE)
+                       + ". Optionale Blöcke: " + ", ".join(OPTIONALE_BLOECKE)
+                       + ". Die Strategie ist nicht Teil der Daten, sie wird in der Oberfläche gewählt.",
         "type": "object",
         "properties": props,
-        "required": ["meta", "strategieprofil", "varianten"],
+        "required": ["meta"] + KERNBLOECKE,
         "additionalProperties": False,
     }

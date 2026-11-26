@@ -1,19 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/leonryuu29/ipm-datenerhebung/schema/datenpaket_v0.2.schema.json",
-  "title": "Datenpaket Variantenmanagement v0.2 (Entwurf)",
-  "description": "Ein Datenpaket je Unternehmen und Strategieprofil. Stufe 1: meta, strategieprofil, varianten. Stufe 2 (Entwurf, noch abzustimmen): übrige Blöcke.",
+  "$id": "https://github.com/leonryuu29/ipm-datenerhebung/schema/datenpaket_v1.0.schema.json",
+  "title": "Datenpaket Variantenmanagement v1.0",
+  "description": "Ein Datenpaket je Unternehmen. Kernblöcke (Pflicht): unternehmen, varianten, kunden, kosten. Optionale Blöcke: stueckliste, arbeitsplan, auftraege, kundenanforderungen, wettbewerb. Die Strategie ist nicht Teil der Daten, sie wird in der Oberfläche gewählt.",
   "type": "object",
   "properties": {
     "meta": {
       "type": "object",
+      "description": "Angaben zur Datei selbst.",
       "properties": {
         "schema_version": {
-          "const": "0.2"
+          "const": "1.0"
         },
         "kennzeichnung": {
-          "const": "SYNTHETIC",
-          "description": "Alle erfundenen Daten sind als SYNTHETIC gekennzeichnet."
+          "enum": [
+            "SYNTHETIC",
+            "REFERENZ"
+          ],
+          "description": "SYNTHETIC = erfundene Daten, REFERENZ = aus öffentlichen Quellen abgeleitet."
         },
         "erzeugt_am": {
           "type": "string",
@@ -68,25 +72,6 @@
           "minimum": 1,
           "description": "Anzahl Produktionsstandorte."
         },
-        "Strategie": {
-          "type": "string",
-          "enum": [
-            "Massenproduzent",
-            "Kostenführer",
-            "Innovationsführer",
-            "Nischenanbieter"
-          ],
-          "description": "Strategische Ausrichtung."
-        },
-        "Fertigungsart": {
-          "type": "string",
-          "enum": [
-            "ATO",
-            "MTS",
-            "ETO"
-          ],
-          "description": "Vorherrschende Fertigungsart."
-        },
         "Kernmaerkte": {
           "type": "string",
           "description": "Wichtigste Märkte oder Kundensegmente, durch | getrennt."
@@ -97,111 +82,14 @@
         "Name",
         "Branche",
         "Umsatz_Mio_EUR",
-        "Mitarbeitende",
-        "Strategie",
-        "Fertigungsart"
+        "Mitarbeitende"
       ],
-      "additionalProperties": false
-    },
-    "strategieprofil": {
-      "type": "object",
-      "properties": {
-        "Strategie": {
-          "type": "string",
-          "enum": [
-            "Massenproduzent",
-            "Kostenführer",
-            "Innovationsführer",
-            "Nischenanbieter"
-          ],
-          "description": "Strategische Ausrichtung des Unternehmens."
-        },
-        "Beschreibung": {
-          "type": "string",
-          "description": "Kurzbeschreibung des Profils in einem Satz."
-        },
-        "Min_Umsatzabdeckung_Pct": {
-          "type": "integer",
-          "minimum": 50,
-          "maximum": 100,
-          "description": "Anteil des bisherigen Umsatzes, der mindestens erhalten bleiben muss. Einheit: %."
-        },
-        "Kernmaerkte_schuetzen": {
-          "type": "boolean",
-          "description": "Must-Have-Varianten bleiben unabhängig von den Kennzahlen erhalten."
-        },
-        "Entkopplungspunkt": {
-          "type": "string",
-          "enum": [
-            "ATO",
-            "MTS",
-            "ETO"
-          ],
-          "description": "Kundenentkopplungspunkt: ATO = Assemble-to-Order, MTS = Make-to-Stock, ETO = Engineer-to-Order."
-        },
-        "Max_Ruestkosten_Index": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 10,
-          "description": "Varianten über diesem Rüstkosten-Index sollen modularisiert werden. Einheit: 1-10."
-        },
-        "Ueberspezifikation_erlaubt": {
-          "type": "boolean",
-          "description": "Einheitsmodule dürfen verwendet werden, auch wenn sie für einzelne Varianten überdimensioniert sind."
-        },
-        "Min_Marge_Pct": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 40,
-          "description": "Mindestmarge; Varianten darunter verfehlen das Finanzziel. Einheit: %."
-        },
-        "Min_Absatz_Stk": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Mindestabsatz pro Jahr. Hinweis: Der Regler im Prototyp reicht derzeit nur von 0 bis 1500 in 50er-Schritten. Einheit: Stück / Jahr."
-        },
-        "Ziel_Gleichteilequote_Pct": {
-          "type": "integer",
-          "minimum": 10,
-          "maximum": 90,
-          "description": "Angestrebter Anteil gleicher Teile über das Portfolio. Einheit: %."
-        },
-        "Sourcing": {
-          "type": "string",
-          "enum": [
-            "Single",
-            "Dual"
-          ],
-          "description": "Beschaffungsstrategie."
-        },
-        "Zukunft_schuetzen": {
-          "type": "boolean",
-          "description": "Varianten mit Status 'Zukunft' bleiben erhalten."
-        },
-        "Auslauf_streichen": {
-          "type": "boolean",
-          "description": "Varianten mit Status 'Auslauf' werden gestrichen."
-        }
-      },
-      "required": [
-        "Strategie",
-        "Min_Umsatzabdeckung_Pct",
-        "Kernmaerkte_schuetzen",
-        "Entkopplungspunkt",
-        "Max_Ruestkosten_Index",
-        "Ueberspezifikation_erlaubt",
-        "Min_Marge_Pct",
-        "Min_Absatz_Stk",
-        "Ziel_Gleichteilequote_Pct",
-        "Sourcing",
-        "Zukunft_schuetzen",
-        "Auslauf_streichen"
-      ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "Kernblock. Stammdaten des fiktiven Unternehmens."
     },
     "varianten": {
       "type": "array",
-      "minItems": 1,
+      "description": "Kernblock. Eine Zeile je Produktvariante, nur objektive Produktinformationen. Die ersten sechs Felder sind Pflicht; die übrigen Felder sind optional.",
       "items": {
         "type": "object",
         "properties": {
@@ -331,10 +219,12 @@
           "Status"
         ],
         "additionalProperties": false
-      }
+      },
+      "minItems": 1
     },
     "stueckliste": {
       "type": "array",
+      "description": "Optionaler Block. Eine Zeile je Komponente einer Variante.",
       "items": {
         "type": "object",
         "properties": {
@@ -394,6 +284,7 @@
     },
     "arbeitsplan": {
       "type": "array",
+      "description": "Optionaler Block. Eine Zeile je Prozessschritt einer Variante. Zeigt, wo die Variante entsteht.",
       "items": {
         "type": "object",
         "properties": {
@@ -452,6 +343,7 @@
     },
     "auftraege": {
       "type": "array",
+      "description": "Optionaler Block. Eine Zeile je Auftragsposition. Grundlage für Absatz, Umsatz und Kundenstruktur.",
       "items": {
         "type": "object",
         "properties": {
@@ -502,6 +394,7 @@
     },
     "kosten": {
       "type": "array",
+      "description": "Kernblock. Kostenbestandteile je Variante; daraus ergeben sich Marge und Rüstkosten-Index.",
       "items": {
         "type": "object",
         "properties": {
@@ -544,10 +437,12 @@
           "Ruestkosten_EUR_je_Auftrag"
         ],
         "additionalProperties": false
-      }
+      },
+      "minItems": 1
     },
     "kunden": {
       "type": "array",
+      "description": "Kernblock. Eine Zeile je Kunde.",
       "items": {
         "type": "object",
         "properties": {
@@ -578,10 +473,12 @@
           "Kernmarkt"
         ],
         "additionalProperties": false
-      }
+      },
+      "minItems": 1
     },
     "kundenanforderungen": {
       "type": "array",
+      "description": "Optionaler Block. Gewünschte Merkmalsausprägungen der Kunden.",
       "items": {
         "type": "object",
         "properties": {
@@ -627,6 +524,7 @@
     },
     "wettbewerb": {
       "type": "array",
+      "description": "Optionaler Block. Öffentlich recherchierte Katalogdaten. Jede Zeile braucht Quelle und Abrufdatum.",
       "items": {
         "type": "object",
         "properties": {
@@ -694,8 +592,10 @@
   },
   "required": [
     "meta",
-    "strategieprofil",
-    "varianten"
+    "unternehmen",
+    "varianten",
+    "kunden",
+    "kosten"
   ],
   "additionalProperties": false
 }

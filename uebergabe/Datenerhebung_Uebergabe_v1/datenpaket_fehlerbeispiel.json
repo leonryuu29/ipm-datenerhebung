@@ -1,0 +1,1707 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "kennzeichnung": "SYNTHETIC",
+    "erzeugt_am": "2026-11-26",
+    "seed": 20261126,
+    "beschreibung": "ABSICHTLICH FEHLERHAFT – zum Testen der Prüfung."
+  },
+  "unternehmen": {
+    "Unternehmen_ID": "U01",
+    "Name": "vArIanz Kartonagen GmbH (SYNTHETIC)",
+    "Branche": "Wellpappe-Verpackungen",
+    "Umsatz_Mio_EUR": 1.29,
+    "Mitarbeitende": 120,
+    "Standorte": 1,
+    "Kernmaerkte": "E-Commerce|Lebensmittel"
+  },
+  "varianten": [
+    {
+      "Variante": "K01_0201_200x150x100_B",
+      "Bezeichnung": "Faltkarton 200x150x100 B-Welle",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 200,
+      "Breite_mm": 150,
+      "Hoehe_mm": 100,
+      "Wellenart": "B",
+      "Druck": "ohne",
+      "Preis_EUR": 0.32,
+      "Absatz_Stk": 620000,
+      "Marge_Pct": 24,
+      "Ruestkosten_Index": 2,
+      "Status": "Bestseller",
+      "Anzahl_Kunden": 62,
+      "Hauptkunde_Anteil_Pct": 8,
+      "Variantenbildung_Schritt": "Zuschnitt",
+      "Umsatz_TEUR": 198.4
+    },
+    {
+      "Variante": "K02_0201_300x200x150_B",
+      "Bezeichnung": "Faltkarton 300x200x150 B-Welle",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 300,
+      "Breite_mm": 200,
+      "Hoehe_mm": 150,
+      "Wellenart": "B",
+      "Druck": "ohne",
+      "Preis_EUR": 0.45,
+      "Absatz_Stk": 510000,
+      "Ruestkosten_Index": 2,
+      "Status": "Standard",
+      "Anzahl_Kunden": 45,
+      "Hauptkunde_Anteil_Pct": 9,
+      "Variantenbildung_Schritt": "Zuschnitt",
+      "Umsatz_TEUR": 229.5
+    },
+    {
+      "Variante": "K03_0201_305x200x150_B",
+      "Bezeichnung": "Faltkarton 305x200x150 B-Welle",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 305,
+      "Breite_mm": 200,
+      "Hoehe_mm": 150,
+      "Wellenart": "B",
+      "Druck": "ohne",
+      "Preis_EUR": 0.47,
+      "Absatz_Stk": 38000,
+      "Marge_Pct": 13,
+      "Ruestkosten_Index": 4,
+      "Status": "Standard",
+      "Anzahl_Kunden": 3,
+      "Hauptkunde_Anteil_Pct": 71,
+      "Variantenbildung_Schritt": "Zuschnitt",
+      "Umsatz_TEUR": 17.9
+    },
+    {
+      "Variante": "K04_0201_400x300x200_BC",
+      "Bezeichnung": "Faltkarton 400x300x200 BC-Welle",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 400,
+      "Breite_mm": 300,
+      "Hoehe_mm": 200,
+      "Wellenart": "BC",
+      "Druck": "ohne",
+      "Preis_EUR": 0.98,
+      "Absatz_Stk": 240000,
+      "Marge_Pct": 22,
+      "Ruestkosten_Index": 3,
+      "Status": "Standard",
+      "Anzahl_Kunden": 28,
+      "Hauptkunde_Anteil_Pct": 14,
+      "Variantenbildung_Schritt": "Wellpappe",
+      "Umsatz_TEUR": 235.2
+    },
+    {
+      "Variante": "K05_0201_600x400x400_BC",
+      "Bezeichnung": "Faltkarton 600x400x400 BC-Welle",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 600,
+      "Breite_mm": 400,
+      "Hoehe_mm": 400,
+      "Wellenart": "BC",
+      "Druck": "ohne",
+      "Preis_EUR": 1.85,
+      "Absatz_Stk": 95000,
+      "Marge_Pct": 19,
+      "Ruestkosten_Index": 3,
+      "Status": "Standard",
+      "Anzahl_Kunden": 17,
+      "Hauptkunde_Anteil_Pct": 22,
+      "Variantenbildung_Schritt": "Wellpappe",
+      "Umsatz_TEUR": 175.8
+    },
+    {
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Bezeichnung": "Versandschachtel 250x175x80 E-Welle 1-farbig",
+      "FEFCO_Typ": "0427",
+      "Laenge_mm": 250,
+      "Breite_mm": 175,
+      "Hoehe_mm": 80,
+      "Wellenart": "E",
+      "Druck": "1-farbig",
+      "Preis_EUR": 0.62,
+      "Absatz_Stk": 180000,
+      "Marge_Pct": 31,
+      "Ruestkosten_Index": 5,
+      "Status": "Standard",
+      "Anzahl_Kunden": 21,
+      "Hauptkunde_Anteil_Pct": 18,
+      "Variantenbildung_Schritt": "Druck",
+      "Umsatz_TEUR": 111.6
+    },
+    {
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Bezeichnung": "Versandschachtel 310x220x100 E-Welle 4-farbig",
+      "FEFCO_Typ": "0427",
+      "Laenge_mm": 310,
+      "Breite_mm": 220,
+      "Hoehe_mm": 100,
+      "Wellenart": "E",
+      "Druck": "4-farbig",
+      "Preis_EUR": 1.1,
+      "Absatz_Stk": 60000,
+      "Marge_Pct": 35,
+      "Ruestkosten_Index": 8,
+      "Status": "Standard",
+      "Anzahl_Kunden": 6,
+      "Hauptkunde_Anteil_Pct": 40,
+      "Variantenbildung_Schritt": "Druck",
+      "Umsatz_TEUR": 66.0
+    },
+    {
+      "Variante": "K08_0201_347x253x118_B_SG",
+      "Bezeichnung": "Faltkarton Sondergröße 347x253x118 B-Welle",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 347,
+      "Breite_mm": 253,
+      "Hoehe_mm": 118,
+      "Wellenart": "B",
+      "Druck": "ohne",
+      "Preis_EUR": 0.52,
+      "Absatz_Stk": 310000,
+      "Marge_Pct": 11,
+      "Ruestkosten_Index": 6,
+      "Status": "Sonderlocke",
+      "Anzahl_Kunden": 1,
+      "Hauptkunde_Anteil_Pct": 100,
+      "Variantenbildung_Schritt": "Zuschnitt",
+      "Umsatz_TEUR": 161.2
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Bezeichnung": "Aufrichteschachtel 180x130x60 E-Welle",
+      "FEFCO_Typ": "0421",
+      "Laenge_mm": 180,
+      "Breite_mm": 130,
+      "Hoehe_mm": 60,
+      "Wellenart": "E",
+      "Druck": "2-farbig",
+      "Preis_EUR": 0.95,
+      "Absatz_Stk": 900,
+      "Marge_Pct": 7,
+      "Ruestkosten_Index": 9,
+      "Status": "Sonderlocke",
+      "Anzahl_Kunden": 1,
+      "Hauptkunde_Anteil_Pct": 100,
+      "Variantenbildung_Schritt": "Stanzen",
+      "Umsatz_TEUR": 0.9
+    },
+    {
+      "Variante": "K10_0203_300x200x100_C",
+      "Bezeichnung": "Faltkarton 300x200x100 C-Welle",
+      "FEFCO_Typ": "0203",
+      "Laenge_mm": 300,
+      "Breite_mm": 200,
+      "Hoehe_mm": 100,
+      "Wellenart": "C",
+      "Druck": "ohne",
+      "Preis_EUR": 0.55,
+      "Absatz_Stk": 22000,
+      "Marge_Pct": 12,
+      "Ruestkosten_Index": 5,
+      "Status": "Auslauf",
+      "Anzahl_Kunden": 4,
+      "Hauptkunde_Anteil_Pct": 55,
+      "Variantenbildung_Schritt": "Wellpappe",
+      "Umsatz_TEUR": 12.1
+    },
+    {
+      "Variante": "K11_0201_250x200x150_C",
+      "Bezeichnung": "Faltkarton 250x200x150 C-Welle",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 250,
+      "Breite_mm": 200,
+      "Hoehe_mm": 150,
+      "Wellenart": "C",
+      "Druck": "ohne",
+      "Preis_EUR": 0.41,
+      "Absatz_Stk": 70000,
+      "Marge_Pct": 21,
+      "Ruestkosten_Index": 3,
+      "Status": "Auslauf",
+      "Anzahl_Kunden": 9,
+      "Hauptkunde_Anteil_Pct": 30,
+      "Variantenbildung_Schritt": "Wellpappe",
+      "Umsatz_TEUR": 28.7
+    },
+    {
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Bezeichnung": "Versandschachtel 250x175x80 E-Welle Graspapier",
+      "FEFCO_Typ": "0427",
+      "Laenge_mm": 250,
+      "Breite_mm": 175,
+      "Hoehe_mm": 80,
+      "Wellenart": "E",
+      "Druck": "ohne",
+      "Preis_EUR": 0.78,
+      "Absatz_Stk": 14000,
+      "Marge_Pct": 9,
+      "Ruestkosten_Index": 7,
+      "Status": "Zukunft",
+      "Anzahl_Kunden": 3,
+      "Hauptkunde_Anteil_Pct": 60,
+      "Variantenbildung_Schritt": "Wellpappe",
+      "Umsatz_TEUR": 10.9
+    },
+    {
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Bezeichnung": "Faltkarton mit Automatikboden 300x200x150 B-Welle",
+      "FEFCO_Typ": "0711",
+      "Laenge_mm": 300,
+      "Breite_mm": 200,
+      "Hoehe_mm": 150,
+      "Wellenart": "B",
+      "Druck": "ohne",
+      "Preis_EUR": 0.66,
+      "Absatz_Stk": 26000,
+      "Marge_Pct": 28,
+      "Ruestkosten_Index": 7,
+      "Status": "Zukunft",
+      "Anzahl_Kunden": 5,
+      "Hauptkunde_Anteil_Pct": 35,
+      "Variantenbildung_Schritt": "Kleben",
+      "Umsatz_TEUR": 17.2
+    },
+    {
+      "Variante": "K14_0201_300x200x150_EB",
+      "Bezeichnung": "Faltkarton 300x200x150 EB-Welle",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 300,
+      "Breite_mm": 200,
+      "Hoehe_mm": 150,
+      "Wellenart": "EB",
+      "Druck": "ohne",
+      "Preis_EUR": 0.58,
+      "Absatz_Stk": 48000,
+      "Marge_Pct": 17,
+      "Ruestkosten_Index": 4,
+      "Status": "Standard",
+      "Anzahl_Kunden": 7,
+      "Hauptkunde_Anteil_Pct": 33,
+      "Variantenbildung_Schritt": "Wellpappe",
+      "Umsatz_TEUR": 27.8
+    }
+  ],
+  "kunden": [
+    {
+      "Kunde_ID": "KD-001",
+      "Segment": "E-Commerce",
+      "Schluesselkunde": true,
+      "Kernmarkt": true
+    },
+    {
+      "Kunde_ID": "KD-002",
+      "Segment": "Lebensmittel",
+      "Schluesselkunde": true,
+      "Kernmarkt": true
+    },
+    {
+      "Kunde_ID": "KD-003",
+      "Segment": "Industrie",
+      "Schluesselkunde": true,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-004",
+      "Segment": "Pharma",
+      "Schluesselkunde": true,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-005",
+      "Segment": "Möbel",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-006",
+      "Segment": "Elektronik",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-007",
+      "Segment": "E-Commerce",
+      "Schluesselkunde": false,
+      "Kernmarkt": true
+    },
+    {
+      "Kunde_ID": "KD-008",
+      "Segment": "Lebensmittel",
+      "Schluesselkunde": false,
+      "Kernmarkt": true
+    },
+    {
+      "Kunde_ID": "KD-009",
+      "Segment": "Industrie",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-010",
+      "Segment": "Pharma",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-011",
+      "Segment": "Möbel",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-012",
+      "Segment": "Elektronik",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-013",
+      "Segment": "E-Commerce",
+      "Schluesselkunde": false,
+      "Kernmarkt": true
+    },
+    {
+      "Kunde_ID": "KD-014",
+      "Segment": "Lebensmittel",
+      "Schluesselkunde": false,
+      "Kernmarkt": true
+    },
+    {
+      "Kunde_ID": "KD-015",
+      "Segment": "Industrie",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-016",
+      "Segment": "Pharma",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-017",
+      "Segment": "Möbel",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-018",
+      "Segment": "Elektronik",
+      "Schluesselkunde": false,
+      "Kernmarkt": false
+    },
+    {
+      "Kunde_ID": "KD-019",
+      "Segment": "E-Commerce",
+      "Schluesselkunde": false,
+      "Kernmarkt": true
+    },
+    {
+      "Kunde_ID": "KD-020",
+      "Segment": "Lebensmittel",
+      "Schluesselkunde": false,
+      "Kernmarkt": true
+    }
+  ],
+  "kosten": [
+    {
+      "Variante": "K01_0201_200x150x100_B",
+      "Materialkosten_EUR_je_Stk": 0.158,
+      "Fertigungskosten_EUR_je_Stk": 0.085,
+      "Ruestkosten_EUR_je_Auftrag": 80,
+      "Lagerkosten_EUR_je_Jahr": 1984.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 2100
+    },
+    {
+      "Variante": "K02_0201_300x200x150_B",
+      "Materialkosten_EUR_je_Stk": 0.216,
+      "Fertigungskosten_EUR_je_Stk": 0.117,
+      "Ruestkosten_EUR_je_Auftrag": 80,
+      "Lagerkosten_EUR_je_Jahr": 2295.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 2100
+    },
+    {
+      "Variante": "K99_GIBT_ES_NICHT",
+      "Materialkosten_EUR_je_Stk": 0.266,
+      "Fertigungskosten_EUR_je_Stk": 0.143,
+      "Ruestkosten_EUR_je_Auftrag": 160,
+      "Lagerkosten_EUR_je_Jahr": 179.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 2700
+    },
+    {
+      "Variante": "K04_0201_400x300x200_BC",
+      "Materialkosten_EUR_je_Stk": 0.497,
+      "Fertigungskosten_EUR_je_Stk": 0.268,
+      "Ruestkosten_EUR_je_Auftrag": 120,
+      "Lagerkosten_EUR_je_Jahr": 2352.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 2400
+    },
+    {
+      "Variante": "K05_0201_600x400x400_BC",
+      "Materialkosten_EUR_je_Stk": 0.974,
+      "Fertigungskosten_EUR_je_Stk": 0.524,
+      "Ruestkosten_EUR_je_Auftrag": 120,
+      "Lagerkosten_EUR_je_Jahr": 1758.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 2400
+    },
+    {
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Materialkosten_EUR_je_Stk": 0.278,
+      "Fertigungskosten_EUR_je_Stk": 0.15,
+      "Ruestkosten_EUR_je_Auftrag": 200,
+      "Lagerkosten_EUR_je_Jahr": 1116.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 3000
+    },
+    {
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Materialkosten_EUR_je_Stk": 0.465,
+      "Fertigungskosten_EUR_je_Stk": 0.25,
+      "Ruestkosten_EUR_je_Auftrag": 320,
+      "Lagerkosten_EUR_je_Jahr": 660.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 3900
+    },
+    {
+      "Variante": "K08_0201_347x253x118_B_SG",
+      "Materialkosten_EUR_je_Stk": 0.301,
+      "Fertigungskosten_EUR_je_Stk": 0.162,
+      "Ruestkosten_EUR_je_Auftrag": 240,
+      "Lagerkosten_EUR_je_Jahr": 1612.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 3300
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Materialkosten_EUR_je_Stk": 0.574,
+      "Fertigungskosten_EUR_je_Stk": 0.309,
+      "Ruestkosten_EUR_je_Auftrag": 360,
+      "Lagerkosten_EUR_je_Jahr": 9.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 4200
+    },
+    {
+      "Variante": "K10_0203_300x200x100_C",
+      "Materialkosten_EUR_je_Stk": 0.315,
+      "Fertigungskosten_EUR_je_Stk": 0.169,
+      "Ruestkosten_EUR_je_Auftrag": 200,
+      "Lagerkosten_EUR_je_Jahr": 121.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 3000
+    },
+    {
+      "Variante": "K11_0201_250x200x150_C",
+      "Materialkosten_EUR_je_Stk": 0.211,
+      "Fertigungskosten_EUR_je_Stk": 0.113,
+      "Ruestkosten_EUR_je_Auftrag": 120,
+      "Lagerkosten_EUR_je_Jahr": 287.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 2400
+    },
+    {
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Materialkosten_EUR_je_Stk": 0.461,
+      "Fertigungskosten_EUR_je_Stk": 0.248,
+      "Ruestkosten_EUR_je_Auftrag": 280,
+      "Lagerkosten_EUR_je_Jahr": 109.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 3600
+    },
+    {
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Materialkosten_EUR_je_Stk": 0.309,
+      "Fertigungskosten_EUR_je_Stk": 0.166,
+      "Ruestkosten_EUR_je_Auftrag": 280,
+      "Lagerkosten_EUR_je_Jahr": 172.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 3600
+    },
+    {
+      "Variante": "K14_0201_300x200x150_EB",
+      "Materialkosten_EUR_je_Stk": 0.313,
+      "Fertigungskosten_EUR_je_Stk": 0.168,
+      "Ruestkosten_EUR_je_Auftrag": 160,
+      "Lagerkosten_EUR_je_Jahr": 278.0,
+      "Komplexitaetskosten_EUR_je_Jahr": 2700
+    }
+  ],
+  "stueckliste": [
+    {
+      "Variante": "K01_0201_200x150x100_B",
+      "Position": 10,
+      "Komponente_ID": "WP-B-125",
+      "Komponente": "Wellpappe B-Welle 125 g",
+      "Menge": 0.192,
+      "Einheit": "m2",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 0.47
+    },
+    {
+      "Variante": "K01_0201_200x150x100_B",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K02_0201_300x200x150_B",
+      "Position": 10,
+      "Komponente_ID": "WP-B-125",
+      "Komponente": "Wellpappe B-Welle 125 g",
+      "Menge": 0.374,
+      "Einheit": "m2",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 0.47
+    },
+    {
+      "Variante": "K02_0201_300x200x150_B",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K03_0201_305x200x150_B",
+      "Position": 10,
+      "Komponente_ID": "WP-B-125",
+      "Komponente": "Wellpappe B-Welle 125 g",
+      "Menge": 0.378,
+      "Einheit": "m2",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 0.47
+    },
+    {
+      "Variante": "K03_0201_305x200x150_B",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K04_0201_400x300x200_BC",
+      "Position": 10,
+      "Komponente_ID": "WP-BC-260",
+      "Komponente": "Wellpappe BC-Welle 260 g",
+      "Menge": 0.734,
+      "Einheit": "m2",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 0.61
+    },
+    {
+      "Variante": "K04_0201_400x300x200_BC",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K05_0201_600x400x400_BC",
+      "Position": 10,
+      "Komponente_ID": "WP-BC-260",
+      "Komponente": "Wellpappe BC-Welle 260 g",
+      "Menge": 1.652,
+      "Einheit": "m2",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 0.61
+    },
+    {
+      "Variante": "K05_0201_600x400x400_BC",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Position": 10,
+      "Komponente_ID": "WP-E-110",
+      "Komponente": "Wellpappe E-Welle 110 g",
+      "Menge": 0.236,
+      "Einheit": "m2",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 0.46
+    },
+    {
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Position": 30,
+      "Komponente_ID": "FA-1-farbig",
+      "Komponente": "Druckfarbe 1-farbig",
+      "Menge": 0.002,
+      "Einheit": "kg",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 9.5
+    },
+    {
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Position": 10,
+      "Komponente_ID": "WP-E-110",
+      "Komponente": "Wellpappe E-Welle 110 g",
+      "Menge": 0.363,
+      "Einheit": "m2",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 0.46
+    },
+    {
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Position": 30,
+      "Komponente_ID": "FA-4-farbig",
+      "Komponente": "Druckfarbe 4-farbig",
+      "Menge": 0.002,
+      "Einheit": "kg",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 9.5
+    },
+    {
+      "Variante": "K08_0201_347x253x118_B_SG",
+      "Position": 10,
+      "Komponente_ID": "WP-B-125",
+      "Komponente": "Wellpappe B-Welle 125 g",
+      "Menge": 0.472,
+      "Einheit": "m2",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 0.47
+    },
+    {
+      "Variante": "K08_0201_347x253x118_B_SG",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Position": 10,
+      "Komponente_ID": "WP-E-110",
+      "Komponente": "Wellpappe E-Welle 110 g",
+      "Menge": 0.132,
+      "Einheit": "m2",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 0.46
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Position": 30,
+      "Komponente_ID": "FA-2-farbig",
+      "Komponente": "Druckfarbe 2-farbig",
+      "Menge": 0.002,
+      "Einheit": "kg",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 9.5
+    },
+    {
+      "Variante": "K10_0203_300x200x100_C",
+      "Position": 10,
+      "Komponente_ID": "WP-C-135",
+      "Komponente": "Wellpappe C-Welle 135 g",
+      "Menge": 0.322,
+      "Einheit": "m2",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 0.48
+    },
+    {
+      "Variante": "K10_0203_300x200x100_C",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K11_0201_250x200x150_C",
+      "Position": 10,
+      "Komponente_ID": "WP-C-135",
+      "Komponente": "Wellpappe C-Welle 135 g",
+      "Menge": 0.338,
+      "Einheit": "m2",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 0.48
+    },
+    {
+      "Variante": "K11_0201_250x200x150_C",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Position": 10,
+      "Komponente_ID": "WP-E-110",
+      "Komponente": "Wellpappe E-Welle 110 g",
+      "Menge": 0.236,
+      "Einheit": "m2",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 0.46
+    },
+    {
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Position": 10,
+      "Komponente_ID": "WP-B-125",
+      "Komponente": "Wellpappe B-Welle 125 g",
+      "Menge": 0.374,
+      "Einheit": "m2",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 0.47
+    },
+    {
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    },
+    {
+      "Variante": "K14_0201_300x200x150_EB",
+      "Position": 10,
+      "Komponente_ID": "WP-EB-230",
+      "Komponente": "Wellpappe EB-Welle 230 g",
+      "Menge": 0.374,
+      "Einheit": "m2",
+      "Gleichteil": false,
+      "Kosten_EUR_je_Einheit": 0.58
+    },
+    {
+      "Variante": "K14_0201_300x200x150_EB",
+      "Position": 20,
+      "Komponente_ID": "KL-STD",
+      "Komponente": "Dispersionskleber",
+      "Menge": 0.004,
+      "Einheit": "kg",
+      "Gleichteil": true,
+      "Kosten_EUR_je_Einheit": 2.1
+    }
+  ],
+  "arbeitsplan": [
+    {
+      "Variante": "K01_0201_200x150x100_B",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 11.0,
+      "Stueckzeit_s": 0.33,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K01_0201_200x150x100_B",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 12.0,
+      "Stueckzeit_s": 0.37,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K01_0201_200x150x100_B",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 10.0,
+      "Stueckzeit_s": 0.88,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K02_0201_300x200x150_B",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 12.0,
+      "Stueckzeit_s": 1.19,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K02_0201_300x200x150_B",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 9.0,
+      "Stueckzeit_s": 1.05,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K02_0201_300x200x150_B",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 11.0,
+      "Stueckzeit_s": 0.51,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K03_0201_305x200x150_B",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 22.0,
+      "Stueckzeit_s": 0.46,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K03_0201_305x200x150_B",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 18.0,
+      "Stueckzeit_s": 1.14,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K03_0201_305x200x150_B",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 20.0,
+      "Stueckzeit_s": 1.1,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K04_0201_400x300x200_BC",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 13.0,
+      "Stueckzeit_s": 0.69,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K04_0201_400x300x200_BC",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 17.0,
+      "Stueckzeit_s": 0.74,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K04_0201_400x300x200_BC",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 17.0,
+      "Stueckzeit_s": 0.84,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K05_0201_600x400x400_BC",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 16.0,
+      "Stueckzeit_s": 0.69,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K05_0201_600x400x400_BC",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 15.0,
+      "Stueckzeit_s": 1.18,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K05_0201_600x400x400_BC",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 21.0,
+      "Stueckzeit_s": 1.0,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 23.0,
+      "Stueckzeit_s": 0.61,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 28.0,
+      "Stueckzeit_s": 0.77,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Druck",
+      "Arbeitsplatz": "Flexodruck 1",
+      "Ruestzeit_min": 23.0,
+      "Stueckzeit_s": 0.56,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Schritt_Nr": 40,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 27.0,
+      "Stueckzeit_s": 0.7,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 55.0,
+      "Stueckzeit_s": 0.77,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 35.0,
+      "Stueckzeit_s": 0.66,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Druck",
+      "Arbeitsplatz": "Flexodruck 1",
+      "Ruestzeit_min": 35.0,
+      "Stueckzeit_s": 0.71,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Schritt_Nr": 40,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 34.0,
+      "Stueckzeit_s": 0.39,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K08_0201_347x253x118_B_SG",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 39.0,
+      "Stueckzeit_s": 0.46,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K08_0201_347x253x118_B_SG",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 35.0,
+      "Stueckzeit_s": 0.76,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K08_0201_347x253x118_B_SG",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 34.0,
+      "Stueckzeit_s": 0.36,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 45.0,
+      "Stueckzeit_s": 0.35,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 60.0,
+      "Stueckzeit_s": 1.07,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Druck",
+      "Arbeitsplatz": "Flexodruck 1",
+      "Ruestzeit_min": 57.0,
+      "Stueckzeit_s": 0.58,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Schritt_Nr": 40,
+      "Prozessschritt": "Stanzen",
+      "Arbeitsplatz": "Flachbettstanze",
+      "Ruestzeit_min": 51.0,
+      "Stueckzeit_s": 0.69,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K09_0421_180x130x60_E",
+      "Schritt_Nr": 50,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 45.0,
+      "Stueckzeit_s": 0.56,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K10_0203_300x200x100_C",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 31.0,
+      "Stueckzeit_s": 0.53,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K10_0203_300x200x100_C",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 25.0,
+      "Stueckzeit_s": 0.65,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K10_0203_300x200x100_C",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 22.0,
+      "Stueckzeit_s": 0.59,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K11_0201_250x200x150_C",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 13.0,
+      "Stueckzeit_s": 0.98,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K11_0201_250x200x150_C",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 17.0,
+      "Stueckzeit_s": 1.07,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K11_0201_250x200x150_C",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 20.0,
+      "Stueckzeit_s": 1.04,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 47.0,
+      "Stueckzeit_s": 0.94,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 34.0,
+      "Stueckzeit_s": 1.14,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 46.0,
+      "Stueckzeit_s": 0.61,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 37.0,
+      "Stueckzeit_s": 1.07,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 45.0,
+      "Stueckzeit_s": 0.58,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 48.0,
+      "Stueckzeit_s": 0.91,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K14_0201_300x200x150_EB",
+      "Schritt_Nr": 10,
+      "Prozessschritt": "Wellpappe",
+      "Arbeitsplatz": "Wellpappenanlage",
+      "Ruestzeit_min": 24.0,
+      "Stueckzeit_s": 0.92,
+      "Variantenbildend": true
+    },
+    {
+      "Variante": "K14_0201_300x200x150_EB",
+      "Schritt_Nr": 20,
+      "Prozessschritt": "Zuschnitt",
+      "Arbeitsplatz": "Inliner 1",
+      "Ruestzeit_min": 24.0,
+      "Stueckzeit_s": 0.94,
+      "Variantenbildend": false
+    },
+    {
+      "Variante": "K14_0201_300x200x150_EB",
+      "Schritt_Nr": 30,
+      "Prozessschritt": "Kleben",
+      "Arbeitsplatz": "Faltschachtelklebe",
+      "Ruestzeit_min": 24.0,
+      "Stueckzeit_s": 0.93,
+      "Variantenbildend": false
+    }
+  ],
+  "auftraege": [
+    {
+      "Auftrag_ID": "A-2026-00001",
+      "Datum": "2026-04-18",
+      "Kunde_ID": "KD-010",
+      "Variante": "K01_0201_200x150x100_B",
+      "Menge_Stk": 38750,
+      "Preis_EUR_je_Stk": 0.32
+    },
+    {
+      "Auftrag_ID": "A-2026-00002",
+      "Datum": "2026-03-18",
+      "Kunde_ID": "KD-004",
+      "Variante": "K01_0201_200x150x100_B",
+      "Menge_Stk": 38750,
+      "Preis_EUR_je_Stk": 0.32
+    },
+    {
+      "Auftrag_ID": "A-2026-00003",
+      "Datum": "2026-10-28",
+      "Kunde_ID": "KD-014",
+      "Variante": "K01_0201_200x150x100_B",
+      "Menge_Stk": 38750,
+      "Preis_EUR_je_Stk": 0.32
+    },
+    {
+      "Auftrag_ID": "A-2026-00004",
+      "Datum": "2026-07-13",
+      "Kunde_ID": "KD-012",
+      "Variante": "K01_0201_200x150x100_B",
+      "Menge_Stk": 38750,
+      "Preis_EUR_je_Stk": 0.32
+    },
+    {
+      "Auftrag_ID": "A-2026-00005",
+      "Datum": "2026-09-12",
+      "Kunde_ID": "KD-004",
+      "Variante": "K02_0201_300x200x150_B",
+      "Menge_Stk": 31875,
+      "Preis_EUR_je_Stk": 0.45
+    },
+    {
+      "Auftrag_ID": "A-2026-00006",
+      "Datum": "2026-05-02",
+      "Kunde_ID": "KD-012",
+      "Variante": "K02_0201_300x200x150_B",
+      "Menge_Stk": 31875,
+      "Preis_EUR_je_Stk": 0.45
+    },
+    {
+      "Auftrag_ID": "A-2026-00007",
+      "Datum": "2026-07-10",
+      "Kunde_ID": "KD-013",
+      "Variante": "K02_0201_300x200x150_B",
+      "Menge_Stk": 31875,
+      "Preis_EUR_je_Stk": 0.45
+    },
+    {
+      "Auftrag_ID": "A-2026-00008",
+      "Datum": "2026-01-06",
+      "Kunde_ID": "KD-009",
+      "Variante": "K02_0201_300x200x150_B",
+      "Menge_Stk": 31875,
+      "Preis_EUR_je_Stk": 0.45
+    },
+    {
+      "Auftrag_ID": "A-2026-00009",
+      "Datum": "2026-10-25",
+      "Kunde_ID": "KD-015",
+      "Variante": "K03_0201_305x200x150_B",
+      "Menge_Stk": 3167,
+      "Preis_EUR_je_Stk": 0.47
+    },
+    {
+      "Auftrag_ID": "A-2026-00010",
+      "Datum": "2026-10-26",
+      "Kunde_ID": "KD-011",
+      "Variante": "K03_0201_305x200x150_B",
+      "Menge_Stk": 3167,
+      "Preis_EUR_je_Stk": 0.47
+    },
+    {
+      "Auftrag_ID": "A-2026-00011",
+      "Datum": "2026-08-14",
+      "Kunde_ID": "KD-013",
+      "Variante": "K03_0201_305x200x150_B",
+      "Menge_Stk": 3167,
+      "Preis_EUR_je_Stk": 0.47
+    },
+    {
+      "Auftrag_ID": "A-2026-00012",
+      "Datum": "2026-07-21",
+      "Kunde_ID": "KD-018",
+      "Variante": "K04_0201_400x300x200_BC",
+      "Menge_Stk": 15000,
+      "Preis_EUR_je_Stk": 0.98
+    },
+    {
+      "Auftrag_ID": "A-2026-00013",
+      "Datum": "2026-05-23",
+      "Kunde_ID": "KD-007",
+      "Variante": "K04_0201_400x300x200_BC",
+      "Menge_Stk": 15000,
+      "Preis_EUR_je_Stk": 0.98
+    },
+    {
+      "Auftrag_ID": "A-2026-00014",
+      "Datum": "2026-10-24",
+      "Kunde_ID": "KD-020",
+      "Variante": "K04_0201_400x300x200_BC",
+      "Menge_Stk": 15000,
+      "Preis_EUR_je_Stk": 0.98
+    },
+    {
+      "Auftrag_ID": "A-2026-00015",
+      "Datum": "2026-08-04",
+      "Kunde_ID": "KD-003",
+      "Variante": "K04_0201_400x300x200_BC",
+      "Menge_Stk": 15000,
+      "Preis_EUR_je_Stk": 0.98
+    },
+    {
+      "Auftrag_ID": "A-2026-00016",
+      "Datum": "2026-06-26",
+      "Kunde_ID": "KD-009",
+      "Variante": "K05_0201_600x400x400_BC",
+      "Menge_Stk": 5938,
+      "Preis_EUR_je_Stk": 1.85
+    },
+    {
+      "Auftrag_ID": "A-2026-00017",
+      "Datum": "2026-05-17",
+      "Kunde_ID": "KD-010",
+      "Variante": "K05_0201_600x400x400_BC",
+      "Menge_Stk": 5938,
+      "Preis_EUR_je_Stk": 1.85
+    },
+    {
+      "Auftrag_ID": "A-2026-00018",
+      "Datum": "2026-10-23",
+      "Kunde_ID": "KD-020",
+      "Variante": "K05_0201_600x400x400_BC",
+      "Menge_Stk": 5938,
+      "Preis_EUR_je_Stk": 1.85
+    },
+    {
+      "Auftrag_ID": "A-2026-00019",
+      "Datum": "2026-10-06",
+      "Kunde_ID": "KD-006",
+      "Variante": "K05_0201_600x400x400_BC",
+      "Menge_Stk": 5938,
+      "Preis_EUR_je_Stk": 1.85
+    },
+    {
+      "Auftrag_ID": "A-2026-00020",
+      "Datum": "2026-02-01",
+      "Kunde_ID": "KD-014",
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Menge_Stk": 11250,
+      "Preis_EUR_je_Stk": 0.62
+    },
+    {
+      "Auftrag_ID": "A-2026-00021",
+      "Datum": "2026-07-25",
+      "Kunde_ID": "KD-018",
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Menge_Stk": 11250,
+      "Preis_EUR_je_Stk": 0.62
+    },
+    {
+      "Auftrag_ID": "A-2026-00022",
+      "Datum": "2026-10-25",
+      "Kunde_ID": "KD-020",
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Menge_Stk": 11250,
+      "Preis_EUR_je_Stk": 0.62
+    },
+    {
+      "Auftrag_ID": "A-2026-00023",
+      "Datum": "2026-10-02",
+      "Kunde_ID": "KD-009",
+      "Variante": "K06_0427_250x175x80_E_1c",
+      "Menge_Stk": 11250,
+      "Preis_EUR_je_Stk": 0.62
+    },
+    {
+      "Auftrag_ID": "A-2026-00024",
+      "Datum": "2026-01-27",
+      "Kunde_ID": "KD-009",
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Menge_Stk": 3750,
+      "Preis_EUR_je_Stk": 1.1
+    },
+    {
+      "Auftrag_ID": "A-2026-00025",
+      "Datum": "2026-10-15",
+      "Kunde_ID": "KD-019",
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Menge_Stk": 3750,
+      "Preis_EUR_je_Stk": 1.1
+    },
+    {
+      "Auftrag_ID": "A-2026-00026",
+      "Datum": "2026-01-18",
+      "Kunde_ID": "KD-002",
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Menge_Stk": 3750,
+      "Preis_EUR_je_Stk": 1.1
+    },
+    {
+      "Auftrag_ID": "A-2026-00027",
+      "Datum": "2026-01-05",
+      "Kunde_ID": "KD-018",
+      "Variante": "K07_0427_310x220x100_E_4c",
+      "Menge_Stk": 3750,
+      "Preis_EUR_je_Stk": 1.1
+    },
+    {
+      "Auftrag_ID": "A-2026-00028",
+      "Datum": "2026-08-09",
+      "Kunde_ID": "KD-001",
+      "Variante": "K08_0201_347x253x118_B_SG",
+      "Menge_Stk": 77500,
+      "Preis_EUR_je_Stk": 0.52
+    },
+    {
+      "Auftrag_ID": "A-2026-00029",
+      "Datum": "2026-02-26",
+      "Kunde_ID": "KD-001",
+      "Variante": "K09_0421_180x130x60_E",
+      "Menge_Stk": 225,
+      "Preis_EUR_je_Stk": 0.95
+    },
+    {
+      "Auftrag_ID": "A-2026-00030",
+      "Datum": "2026-10-01",
+      "Kunde_ID": "KD-003",
+      "Variante": "K10_0203_300x200x100_C",
+      "Menge_Stk": 1375,
+      "Preis_EUR_je_Stk": 0.55
+    },
+    {
+      "Auftrag_ID": "A-2026-00031",
+      "Datum": "2026-01-10",
+      "Kunde_ID": "KD-016",
+      "Variante": "K10_0203_300x200x100_C",
+      "Menge_Stk": 1375,
+      "Preis_EUR_je_Stk": 0.55
+    },
+    {
+      "Auftrag_ID": "A-2026-00032",
+      "Datum": "2026-09-01",
+      "Kunde_ID": "KD-017",
+      "Variante": "K10_0203_300x200x100_C",
+      "Menge_Stk": 1375,
+      "Preis_EUR_je_Stk": 0.55
+    },
+    {
+      "Auftrag_ID": "A-2026-00033",
+      "Datum": "2026-08-21",
+      "Kunde_ID": "KD-007",
+      "Variante": "K10_0203_300x200x100_C",
+      "Menge_Stk": 1375,
+      "Preis_EUR_je_Stk": 0.55
+    },
+    {
+      "Auftrag_ID": "A-2026-00034",
+      "Datum": "2026-08-10",
+      "Kunde_ID": "KD-003",
+      "Variante": "K11_0201_250x200x150_C",
+      "Menge_Stk": 4375,
+      "Preis_EUR_je_Stk": 0.41
+    },
+    {
+      "Auftrag_ID": "A-2026-00035",
+      "Datum": "2026-09-08",
+      "Kunde_ID": "KD-008",
+      "Variante": "K11_0201_250x200x150_C",
+      "Menge_Stk": 4375,
+      "Preis_EUR_je_Stk": 0.41
+    },
+    {
+      "Auftrag_ID": "A-2026-00036",
+      "Datum": "2026-09-21",
+      "Kunde_ID": "KD-016",
+      "Variante": "K11_0201_250x200x150_C",
+      "Menge_Stk": 4375,
+      "Preis_EUR_je_Stk": 0.41
+    },
+    {
+      "Auftrag_ID": "A-2026-00037",
+      "Datum": "2026-03-10",
+      "Kunde_ID": "KD-006",
+      "Variante": "K11_0201_250x200x150_C",
+      "Menge_Stk": 4375,
+      "Preis_EUR_je_Stk": 0.41
+    },
+    {
+      "Auftrag_ID": "A-2026-00038",
+      "Datum": "2026-05-06",
+      "Kunde_ID": "KD-006",
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Menge_Stk": 1167,
+      "Preis_EUR_je_Stk": 0.78
+    },
+    {
+      "Auftrag_ID": "A-2026-00039",
+      "Datum": "2026-04-28",
+      "Kunde_ID": "KD-008",
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Menge_Stk": 1167,
+      "Preis_EUR_je_Stk": 0.78
+    },
+    {
+      "Auftrag_ID": "A-2026-00040",
+      "Datum": "2026-09-10",
+      "Kunde_ID": "KD-010",
+      "Variante": "K12_0427_250x175x80_E_GP",
+      "Menge_Stk": 1167,
+      "Preis_EUR_je_Stk": 0.78
+    },
+    {
+      "Auftrag_ID": "A-2026-00041",
+      "Datum": "2026-06-15",
+      "Kunde_ID": "KD-008",
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Menge_Stk": 1625,
+      "Preis_EUR_je_Stk": 0.66
+    },
+    {
+      "Auftrag_ID": "A-2026-00042",
+      "Datum": "2026-06-06",
+      "Kunde_ID": "KD-020",
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Menge_Stk": 1625,
+      "Preis_EUR_je_Stk": 0.66
+    },
+    {
+      "Auftrag_ID": "A-2026-00043",
+      "Datum": "2026-07-06",
+      "Kunde_ID": "KD-002",
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Menge_Stk": 1625,
+      "Preis_EUR_je_Stk": 0.66
+    },
+    {
+      "Auftrag_ID": "A-2026-00044",
+      "Datum": "2026-01-03",
+      "Kunde_ID": "KD-011",
+      "Variante": "K13_0711_300x200x150_B_AB",
+      "Menge_Stk": 1625,
+      "Preis_EUR_je_Stk": 0.66
+    },
+    {
+      "Auftrag_ID": "A-2026-00045",
+      "Datum": "2026-02-10",
+      "Kunde_ID": "KD-006",
+      "Variante": "K14_0201_300x200x150_EB",
+      "Menge_Stk": 3000,
+      "Preis_EUR_je_Stk": 0.58
+    },
+    {
+      "Auftrag_ID": "A-2026-00046",
+      "Datum": "2026-08-14",
+      "Kunde_ID": "KD-019",
+      "Variante": "K14_0201_300x200x150_EB",
+      "Menge_Stk": 3000,
+      "Preis_EUR_je_Stk": 0.58
+    },
+    {
+      "Auftrag_ID": "A-2026-00047",
+      "Datum": "2026-07-06",
+      "Kunde_ID": "KD-004",
+      "Variante": "K14_0201_300x200x150_EB",
+      "Menge_Stk": 3000,
+      "Preis_EUR_je_Stk": 0.58
+    },
+    {
+      "Auftrag_ID": "A-2026-00048",
+      "Datum": "2026-03-21",
+      "Kunde_ID": "KD-015",
+      "Variante": "K14_0201_300x200x150_EB",
+      "Menge_Stk": 3000,
+      "Preis_EUR_je_Stk": 0.58
+    }
+  ],
+  "kundenanforderungen": [
+    {
+      "Kunde_ID": "KD-001",
+      "Merkmal": "Format",
+      "Auspraegung": "347x253x118",
+      "Prioritaet": "Muss",
+      "Haeufigkeit_pro_Jahr": 24
+    },
+    {
+      "Kunde_ID": "KD-002",
+      "Merkmal": "Wellenart",
+      "Auspraegung": "B",
+      "Prioritaet": "Soll",
+      "Haeufigkeit_pro_Jahr": 12
+    },
+    {
+      "Kunde_ID": "KD-003",
+      "Merkmal": "Druck",
+      "Auspraegung": "4-farbig",
+      "Prioritaet": "Kann",
+      "Haeufigkeit_pro_Jahr": 4
+    },
+    {
+      "Kunde_ID": "KD-004",
+      "Merkmal": "Material",
+      "Auspraegung": "Graspapier",
+      "Prioritaet": "Soll",
+      "Haeufigkeit_pro_Jahr": 6
+    },
+    {
+      "Kunde_ID": "KD-007",
+      "Merkmal": "Wellenart",
+      "Auspraegung": "EB",
+      "Prioritaet": "Kann",
+      "Haeufigkeit_pro_Jahr": 3
+    }
+  ],
+  "wettbewerb": [
+    {
+      "Wettbewerber": "Anbieter A (SYNTHETIC)",
+      "Produkt": "Faltkarton 300x200x150",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 300,
+      "Breite_mm": 200,
+      "Hoehe_mm": 150,
+      "Wellenart": "B",
+      "Quelle_URL": "https://example.org/katalog-a",
+      "Abrufdatum": "2026-11-26"
+    },
+    {
+      "Wettbewerber": "Anbieter A (SYNTHETIC)",
+      "Produkt": "Faltkarton 400x300x200",
+      "FEFCO_Typ": "0201",
+      "Laenge_mm": 400,
+      "Breite_mm": 300,
+      "Hoehe_mm": 200,
+      "Wellenart": "BC",
+      "Quelle_URL": "https://example.org/katalog-a",
+      "Abrufdatum": "2026-11-26"
+    },
+    {
+      "Wettbewerber": "Anbieter B (SYNTHETIC)",
+      "Produkt": "Versandschachtel 250x175x80",
+      "FEFCO_Typ": "0427",
+      "Laenge_mm": 250,
+      "Breite_mm": 175,
+      "Hoehe_mm": 80,
+      "Wellenart": "E",
+      "Quelle_URL": "https://example.org/katalog-b",
+      "Abrufdatum": "2026-11-26"
+    }
+  ]
+}
