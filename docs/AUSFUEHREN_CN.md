@@ -56,6 +56,7 @@ python -m venv .venv
 全部测试（浏览器测试需要联网，约 10 秒）：
 
 ```
+.venv\Scripts\python -m pytest
 .venv\Scripts\python -m pytest tests -v
 ```
 
