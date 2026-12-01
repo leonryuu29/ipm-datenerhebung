@@ -1,0 +1,12 @@
+Prüfbericht Kartonagen-Datenpaket aus VARIANTEN_VORLAGE_v0.3.xlsx
+Datenpaket v1.0
+
+FEHLER (0)
+  keine
+
+HINWEISE (1)
+  - meta: Daten sind als SYNTHETIC (erfunden) gekennzeichnet.
+
+Zeilen je Block: unternehmen 1, varianten 18, kunden 75, kosten 18, stueckliste 37, arbeitsplan 55, auftraege 2600, kundenanforderungen 5, wettbewerb 3
+
+ERGEBNIS: Dateien geschrieben.

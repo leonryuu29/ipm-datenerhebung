@@ -29,6 +29,8 @@ except ImportError:  # jsonschema fehlt oder ist älter als 4.0
 SCHEMA_DATEIEN = ["datenpaket_v1.schema.json", "datenpaket_v1.0.schema.json"]
 UMSATZ_TOLERANZ_REL = 0.02
 UMSATZ_TOLERANZ_ABS = 0.1  # Tsd. EUR
+AUFTRAG_TOLERANZ_REL = 0.02  # Summe Aufträge vs. Absatz_Stk
+ANTEIL_TOLERANZ_PP = 2.0     # Prozentpunkte beim Hauptkunden-Anteil
 
 
 def _lade_schema() -> dict:
@@ -121,6 +123,32 @@ def pruefe(quelle) -> dict:
     for vid, n in sorted(bildend.items(), key=lambda x: str(x[0])):
         if n > 1:
             hinweise.append(f"arbeitsplan: Variante {vid} hat {n} variantenbildende Schritte, erwartet ist einer.")
+    # Aufträge gegen Variantenangaben (nur wenn der Block Aufträge gefüllt ist)
+    menge: dict = {}
+    je_kunde: dict = {}
+    for z in daten.get("auftraege") or []:
+        if isinstance(z, dict) and isinstance(z.get("Menge_Stk"), (int, float)) and not isinstance(z.get("Menge_Stk"), bool):
+            vid = z.get("Variante")
+            menge[vid] = menge.get(vid, 0) + z["Menge_Stk"]
+            je_kunde.setdefault(vid, {})
+            je_kunde[vid][z.get("Kunde_ID")] = je_kunde[vid].get(z.get("Kunde_ID"), 0) + z["Menge_Stk"]
+    if menge:
+        for i, v in enumerate(daten.get("varianten") or [], 1):
+            if not isinstance(v, dict) or v.get("Variante") not in menge:
+                continue
+            vid, summe = v.get("Variante"), menge[v.get("Variante")]
+            absatz = v.get("Absatz_Stk")
+            if isinstance(absatz, (int, float)) and absatz > 0 and abs(summe - absatz) > AUFTRAG_TOLERANZ_REL * absatz:
+                hinweise.append(f"auftraege: Summe Menge_Stk für {vid} = {summe}, aber Absatz_Stk = {absatz}.")
+            kunden_n = len(je_kunde[vid])
+            if isinstance(v.get("Anzahl_Kunden"), int) and kunden_n != v["Anzahl_Kunden"]:
+                hinweise.append(f"auftraege: {vid} hat Aufträge von {kunden_n} Kunden, aber Anzahl_Kunden = {v['Anzahl_Kunden']}.")
+            anteil = v.get("Hauptkunde_Anteil_Pct")
+            if isinstance(anteil, (int, float)) and summe > 0:
+                groesster = max(je_kunde[vid].values()) / summe * 100
+                if abs(groesster - anteil) > ANTEIL_TOLERANZ_PP:
+                    hinweise.append(f"auftraege: größter Kunde von {vid} hat {groesster:.1f} %, aber Hauptkunde_Anteil_Pct = {anteil}.")
+
     meta = daten.get("meta") if isinstance(daten.get("meta"), dict) else {}
     if meta.get("kennzeichnung") == "SYNTHETIC":
         hinweise.append("meta: Daten sind als SYNTHETIC (erfunden) gekennzeichnet.")

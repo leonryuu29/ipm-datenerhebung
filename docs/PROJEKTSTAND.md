@@ -1,6 +1,6 @@
 # Projektstand – Teilprojekt Datenerhebung
 
-**Stand:** 26.11.2026  
+**Stand:** 01.12.2026  
 **Status-Labels:** `BESCHLOSSEN` (im Team oder mit Betreuer festgelegt) · `VORSCHLAG` (noch abzustimmen) · `OFFEN`
 
 ## 1. Auftrag (Thema 6, Steffen Feld)
@@ -42,6 +42,8 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 | 24.11. | Was in der Oberfläche gewählt wird (Strategie, Umwelt usw.), steht nicht in der JSON. | Teammeeting 24.11. | BESCHLOSSEN |
 | 24.11. | Die Konsistenzprüfung in der Oberfläche läuft als Python-Skript nach dem Upload; dafür kann unsere Prüfung (`generator/pruefen.py`) verwendet werden. | Teammeeting 24.11. (Yannick) | VORSCHLAG |
 | 26.11. | Datenpaket v1.0 übergeben: ein JSON mit allen ERP-Blöcken, Struktur endgültig, Werte SYNTHETIC. Kernblöcke (Pflicht): unternehmen, varianten, kunden, kosten; optional: stueckliste, arbeitsplan, auftraege, kundenanforderungen, wettbewerb. Ohne Strategieprofil; `Strategie` und `Fertigungsart` aus `unternehmen` entfernt. | `uebergabe/Datenerhebung_Uebergabe_v1/`, Yu | VORSCHLAG (Bestätigung durch Umsetzung OFFEN) |
+| 01.12. | Jonas' Vorlage v0.3 (18 Varianten, Blatt „Annahmen“ mit Quellen Q01–Q18) geprüft: 0 Fehler. Generator liest die Excel direkt; Kunden und Aufträge folgen Anzahl_Kunden, Hauptkunde_Anteil_Pct und Bestellungen_pro_Kunde (Summe Aufträge = Absatz). Quellenübersicht `data/kartonagen/QUELLEN_KARTONAGEN.md` wird aus der Excel erzeugt. | Yu, Jonas | BESCHLOSSEN (Teilprojekt) |
+| 01.12. | Prüfung zusätzlich als JavaScript (`pruefe_datenpaket.js`), gleiche Regeln wie Python (Paritätstests), weil der Prototyp vorerst ohne Backend läuft. Ablage im Team-Repo in `05_Daten/` auf eigenem Branch von main (Absprache Yannick 30.11.: nicht auf imp/frontend). | Yu, Yannick | BESCHLOSSEN |
 | 26.11. | Konsistenzprüfung als eigenständiges Skript `pruefe_json.py` (Kommandozeile und Funktion `pruefe()`), prüft Schema, eindeutige Kennungen und Verweise zwischen Blöcken. | Yu | VORSCHLAG |
 | 24.11. | Gliederung der Doku nach Netzplan/Arbeitspaketen, mit Kapitel Beispieldaten/Datengenerierung; ca. 8 Seiten pro Person, Kennzeichnung der Autoren. | Teammeeting 24.11.; Aufgabenstellung Folie 5 | BESCHLOSSEN (Vorlage OFFEN) |
 

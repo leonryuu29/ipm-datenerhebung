@@ -80,3 +80,142 @@ def test_kommandozeile_im_uebergabeordner():
     nein = subprocess.run([sys.executable, "-I", "pruefe_json.py", "datenpaket_fehlerbeispiel.json"], cwd=UEBERGABE,
                           capture_output=True, text=True, encoding="utf-8")
     assert nein.returncode == 1 and "NICHT BESTANDEN" in nein.stdout
+
+
+# ------------------------------------------------------------ Aufträge folgen den Variantenangaben
+
+def test_auftraege_summieren_auf_absatz(paket):
+    for v in paket["varianten"]:
+        menge = [a["Menge_Stk"] for a in paket["auftraege"] if a["Variante"] == v["Variante"]]
+        kunden = {a["Kunde_ID"] for a in paket["auftraege"] if a["Variante"] == v["Variante"]}
+        assert sum(menge) == v["Absatz_Stk"]
+        assert len(kunden) == v["Anzahl_Kunden"]
+
+
+@pytest.mark.parametrize("fall", ["Menge", "Kunde", "Anteil"])
+def test_auftrags_hinweise(paket, fall):
+    v0 = paket["varianten"][0]["Variante"]
+    if fall == "Menge":
+        next(a for a in paket["auftraege"] if a["Variante"] == v0)["Menge_Stk"] *= 100
+    elif fall == "Kunde":
+        paket["varianten"][0]["Anzahl_Kunden"] += 5
+    else:
+        paket["varianten"][0]["Hauptkunde_Anteil_Pct"] = 50
+    erg = pruefe_json.pruefe(paket)
+    assert erg["ok"] and any(h.startswith("auftraege:") for h in erg["hinweise"])
+
+
+# ------------------------------------------------------------ Kartonagen-Paket aus Jonas' Excel
+
+EINGANG = WURZEL / "data" / "eingang" / "VARIANTEN_VORLAGE_v0.3.xlsx"
+KARTONAGEN = WURZEL / "data" / "kartonagen"
+
+
+@pytest.fixture(scope="module")
+def excel_info():
+    return datenpaket_erzeugen.lies_excel(EINGANG)
+
+
+def test_excel_wird_fehlerfrei_gelesen(excel_info):
+    assert excel_info["fehler"] == []
+    assert len(excel_info["varianten"]) == 18
+    assert len(excel_info["annahmen"]) == 18
+    assert len(excel_info["quellen"]) == 18
+
+
+def test_kartonagen_paket_besteht_pruefung_und_folgt_annahmen(excel_info):
+    paket = datenpaket_erzeugen.erzeuge(excel_info["varianten"], excel_info["annahmen"], erzeugt_am="2026-11-30")
+    erg = pruefe_json.pruefe(paket)
+    assert erg["ok"], erg["fehler"]
+    assert erg["hinweise"] == ["meta: Daten sind als SYNTHETIC (erfunden) gekennzeichnet."]
+    for v in paket["varianten"]:
+        n = sum(1 for a in paket["auftraege"] if a["Variante"] == v["Variante"])
+        b = excel_info["annahmen"][v["Variante"]]["Bestellungen_pro_Kunde"]
+        assert n == v["Anzahl_Kunden"] * b
+
+
+def test_kartonagen_dateien_sind_aktuell(tmp_path):
+    code = datenpaket_erzeugen.main(["--excel", str(EINGANG), "--out", str(tmp_path), "--datum", "2026-11-30"])
+    assert code == 0
+    for name in ("datenpaket_kartonagen.json", "QUELLEN_KARTONAGEN.md"):
+        assert (tmp_path / name).read_text(encoding="utf-8") == (KARTONAGEN / name).read_text(encoding="utf-8"), \
+            f"{name} veraltet: python generator/datenpaket_erzeugen.py --excel {EINGANG.name} --datum 2026-11-30"
+
+
+def test_quellen_stimmen_mit_excel_ueberein(excel_info):
+    md = (KARTONAGEN / "QUELLEN_KARTONAGEN.md").read_text(encoding="utf-8")
+    for v in excel_info["varianten"]:
+        assert v["Variante"] in md and str(v["Referenz_Artikelnr"]) in md
+    for q, info in excel_info["quellen"].items():
+        assert f"**{q}**" in md
+        if str(info["Katalog"]).startswith("http"):
+            assert info["Katalog"] in md
+
+
+def test_fehler_in_excel_ergibt_keine_datei(tmp_path):
+    import openpyxl
+    wb = openpyxl.load_workbook(EINGANG)
+    wb["Varianten"]["F3"] = "Bestseller"
+    kaputt = tmp_path / "kaputt.xlsx"
+    wb.save(kaputt)
+    code = datenpaket_erzeugen.main(["--excel", str(kaputt), "--out", str(tmp_path / "aus"), "--datum", "2026-11-30"])
+    assert code == 1
+    assert not (tmp_path / "aus" / "datenpaket_kartonagen.json").exists()
+
+
+# ------------------------------------------------------------ JavaScript-Fassung = Python-Fassung
+
+import shutil as _shutil
+
+NODE = _shutil.which("node")
+JS = WURZEL / "generator" / "pruefe_datenpaket.js"
+
+
+def _js(daten) -> dict:
+    skript = ("const p=require(process.argv[1]);const fs=require('fs');"
+              "const s=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));"
+              "const d=fs.readFileSync(0,'utf8');process.stdout.write(JSON.stringify(p.pruefe(d,s)));")
+    schema = WURZEL / "schema" / "datenpaket_v1.0.schema.json"
+    r = subprocess.run([NODE, "-e", skript, str(JS), str(schema)], input=json.dumps(daten, ensure_ascii=False),
+                       capture_output=True, text=True, encoding="utf-8", check=True)
+    return json.loads(r.stdout)
+
+
+def _ort(meldung: str) -> str:
+    return meldung.split(": ")[0]
+
+
+PARITAET = dict(FEHLER)
+PARITAET.update({
+    "Status falsch": lambda p: p["varianten"][0].update(Status="Bestseller"),
+    "Pflichtfeld fehlt": lambda p: p["varianten"][1].pop("Marge_Pct"),
+    "Text statt Zahl": lambda p: p["varianten"][2].update(Absatz_Stk="viel"),
+    "negativ": lambda p: p["kosten"][0].update(Materialkosten_EUR_je_Stk=-1),
+    "Leerzeichen in Kennung": lambda p: p["varianten"][3].update(Variante="K 04"),
+    "Datum falsch": lambda p: p["auftraege"][0].update(Datum="2026-13-40"),
+    "fremdes Feld": lambda p: p["varianten"][0].update(Farbe="rot"),
+    "Umsatz Hinweis": lambda p: p["varianten"][0].update(Umsatz_TEUR=p["varianten"][0]["Umsatz_TEUR"] * 2),
+    "Kunde fehlt im Kundenblock": lambda p: p["kundenanforderungen"][0].update(Kunde_ID="KD-999"),
+    "Variante ohne Kosten": lambda p: p["kosten"].pop(),
+    "keine Änderung": lambda p: None,
+})
+
+
+@pytest.mark.skipif(NODE is None, reason="Node.js nicht installiert")
+@pytest.mark.parametrize("fall", PARITAET)
+def test_js_und_python_gleich(paket, fall):
+    PARITAET[fall](paket)
+    py, js = pruefe_json.pruefe(copy.deepcopy(paket)), _js(paket)
+    assert py["ok"] == js["ok"]
+    assert [_ort(f) for f in py["fehler"]] == [_ort(f) for f in js["fehler"]]
+    assert py["hinweise"] == js["hinweise"]
+
+
+@pytest.mark.skipif(NODE is None, reason="Node.js nicht installiert")
+def test_js_kartonagen_und_kommandozeile():
+    paket = json.loads((KARTONAGEN / "datenpaket_kartonagen.json").read_text(encoding="utf-8"))
+    assert _js(paket) == {"ok": True, "fehler": [], "hinweise": ["meta: Daten sind als SYNTHETIC (erfunden) gekennzeichnet."]}
+    ok = subprocess.run([NODE, "pruefe_datenpaket.js", "datenpaket_beispiel.json"], cwd=UEBERGABE, capture_output=True, text=True, encoding="utf-8")
+    nein = subprocess.run([NODE, "pruefe_datenpaket.js", "datenpaket_fehlerbeispiel.json"], cwd=UEBERGABE, capture_output=True, text=True, encoding="utf-8")
+    assert ok.returncode == 0 and ok.stdout.startswith("OK")
+    assert nein.returncode == 1 and "3 Fehler" in nein.stdout

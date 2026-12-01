@@ -12,3 +12,8 @@ Hier steht jede öffentliche Quelle, aus der Werte in unsere Datensätze überno
 - Die Artikelnummer steht im Datensatz im Feld `Referenz_Artikelnr`.
 - Annahmen bei der Übernahme (zum Beispiel einwellig = B-Welle, zweiwellig = BC-Welle, Umrechnung vom Listenpreis auf einen Herstellerpreis) werden hier ergänzt, sobald sie festgelegt sind.
 - Unser fiktives Unternehmen ist nicht Rajapack und wird nicht so genannt.
+
+
+## Kartonagen-Daten (Jonas, Stand 30.11.2026)
+
+Die Quellen der 18 Varianten (RAJA-Katalog DE 09/2026 und RAJA-Produktseiten CH, Abruf 30.11.2026) stehen vollständig in `data/kartonagen/QUELLEN_KARTONAGEN.md`. Diese Datei wird aus dem Blatt „Annahmen“ der Vorlage `data/eingang/VARIANTEN_VORLAGE_v0.3.xlsx` erzeugt.

@@ -104,6 +104,20 @@ python -m venv .venv
 
 结果是 `OK`（退出码 0）或者错误清单（退出码 1）。
 
+## 4b. 用 Jonas 的 Excel 生成正式数据包（01.12. 新增）
+
+```
+.venv\Scripts\python generator\datenpaket_erzeugen.py --excel data\eingang\VARIANTEN_VORLAGE_v0.3.xlsx --datum 2026-11-30
+```
+
+结果在 `data\kartonagen\`：`datenpaket_kartonagen.json`（数据包）、`QUELLEN_KARTONAGEN.md`（来源和假设，直接从 Excel 的 Annahmen 页生成）、`pruefbericht_kartonagen.txt`（检查报告）。有错误时不会写 JSON。Jonas 改了 Excel 以后：把新文件放进 `data\eingang\`，重新跑这条命令，再跑全部测试。
+
+JS 版检查（需要 Node）：
+
+```
+node generator\pruefe_datenpaket.js data\kartonagen\datenpaket_kartonagen.json
+```
+
 ## 5. 跑完以后 git 显示很多改动
 
 正常。生成器和测试会重新写文件，Windows 下换行符和截图会变，内容一般没变。不想保留就还原：
