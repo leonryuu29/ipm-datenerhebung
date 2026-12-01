@@ -204,13 +204,13 @@ def wandle_um(excel: Path, ziel: Path) -> tuple[int, str]:
     bericht = "\n".join(kopf) + "\n"
 
     ziel.mkdir(parents=True, exist_ok=True)
-    (ziel / "pruefbericht.txt").write_text(bericht, encoding="utf-8")
+    (ziel / "pruefbericht.txt").write_text(bericht, encoding="utf-8", newline="\n")
     if fehler:
         return 1, bericht
     (ziel / "varianten.csv").write_text(csv_text(varianten), encoding="utf-8", newline="")
-    (ziel / "varianten.json").write_text(json.dumps(varianten, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ziel / "varianten.json").write_text(json.dumps(varianten, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     if profile:
-        (ziel / "strategieprofile.json").write_text(json.dumps(profile, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (ziel / "strategieprofile.json").write_text(json.dumps(profile, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return 0, bericht
 
 

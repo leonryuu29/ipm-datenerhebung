@@ -313,15 +313,15 @@ def erzeuge_aus_excel(excel: Path, ziel: Path, erzeugt_am: str) -> int:
     bericht += ["", f"HINWEISE ({len(info['hinweise'])})"]
     bericht += [f"  - {m}" for m in info["hinweise"]] or ["  keine"]
     if paket and not info["fehler"]:
-        (ziel / "datenpaket_kartonagen.json").write_text(json.dumps(paket, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        (ziel / "QUELLEN_KARTONAGEN.md").write_text(quellen_md(excel.name, info, paket), encoding="utf-8")
+        (ziel / "datenpaket_kartonagen.json").write_text(json.dumps(paket, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        (ziel / "QUELLEN_KARTONAGEN.md").write_text(quellen_md(excel.name, info, paket), encoding="utf-8", newline="\n")
         zeilen = {k: (len(v) if isinstance(v, list) else 1) for k, v in paket.items() if k != "meta"}
         bericht += ["", "Zeilen je Block: " + ", ".join(f"{k} {n}" for k, n in zeilen.items()), "", "ERGEBNIS: Dateien geschrieben."]
         code = 0
     else:
         bericht += ["", "ERGEBNIS: Keine Datei geschrieben, bitte Fehler beheben."]
         code = 1
-    (ziel / "pruefbericht_kartonagen.txt").write_text("\n".join(bericht) + "\n", encoding="utf-8")
+    (ziel / "pruefbericht_kartonagen.txt").write_text("\n".join(bericht) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(bericht))
     return code
 
@@ -350,13 +350,13 @@ def beispiel() -> None:
     text = json.dumps(paket, ensure_ascii=False, indent=2) + "\n"
     ziel = WURZEL / "data" / "synthetic" / f"datenpaket_v{fd.DATENPAKET_VERSION}"
     ziel.mkdir(parents=True, exist_ok=True)
-    (ziel / "datenpaket_beispiel.json").write_text(text, encoding="utf-8")
+    (ziel / "datenpaket_beispiel.json").write_text(text, encoding="utf-8", newline="\n")
 
     ueb = WURZEL / "uebergabe" / "Datenerhebung_Uebergabe_v1"
     ueb.mkdir(parents=True, exist_ok=True)
-    (ueb / "datenpaket_beispiel.json").write_text(text, encoding="utf-8")
+    (ueb / "datenpaket_beispiel.json").write_text(text, encoding="utf-8", newline="\n")
     (ueb / "datenpaket_fehlerbeispiel.json").write_text(
-        json.dumps(fehlerbeispiel(paket), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        json.dumps(fehlerbeispiel(paket), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     schema = WURZEL / "schema" / f"datenpaket_v{fd.DATENPAKET_VERSION}.schema.json"
     shutil.copyfile(schema, ueb / "datenpaket_v1.schema.json")
     shutil.copyfile(WURZEL / "generator" / "pruefe_json.py", ueb / "pruefe_json.py")

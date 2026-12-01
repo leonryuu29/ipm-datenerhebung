@@ -14,7 +14,7 @@ SCHEMA_DIR = Path(__file__).resolve().parent.parent / "schema"
 
 
 def schreibe(pfad: Path, daten) -> None:
-    pfad.write_text(json.dumps(daten, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    pfad.write_text(json.dumps(daten, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("geschrieben:", pfad.relative_to(SCHEMA_DIR.parent))
 
 
