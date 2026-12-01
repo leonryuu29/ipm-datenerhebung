@@ -320,9 +320,9 @@ def erzeuge_aus_excel(excel: Path, ziel: Path, erzeugt_am: str) -> int:
     paket = None
     if not info["fehler"]:
         paket = erzeuge(info["varianten"], info["annahmen"], erzeugt_am=erzeugt_am, beschreibung=(
-            f"Kartonagen-Datenpaket aus {excel.name}: {len(info['varianten'])} Varianten nach RAJA-Katalog "
-            "(Maße, Wellenart, Preisanker öffentlich) mit Modellannahmen für Absatz, Kunden und Kosten. "
-            "Herleitung: QUELLEN_KARTONAGEN.md."))
+            f"Kartonagen-Datenpaket aus {excel.name}: {len(info['varianten'])} Varianten. "
+            + _kennzeichnung(info, {v["Variante"]: v for v in info["varianten"]}).replace("Kennzeichnung: ", "").replace("**", "")
+            + " Herleitung: QUELLEN_KARTONAGEN.md."))
         erg = pruefe_json.pruefe(paket)
         info["fehler"] += erg["fehler"]
         info["hinweise"] += erg["hinweise"]

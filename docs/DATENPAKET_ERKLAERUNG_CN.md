@@ -16,7 +16,7 @@
  | 来源说明 | `data\kartonagen\QUELLEN_KARTONAGEN.md`（德语） | 每个数字从哪来，直接从 Jonas Excel 的“Annahmen”页生成 |
  | 检查报告 | `data\kartonagen\pruefbericht_kartonagen.txt` | 生成时的检查结果 |
  | 规则表（Schema） | `schema\datenpaket_v1.0.schema.json` | 规定有哪些块、哪些字段、允许什么值 |
- | Jonas 的原始 Excel | `data\eingang\VARIANTEN_VORLAGE_v0.3.xlsx` | 生成正式数据包的输入 |
+ | Jonas 的原始 Excel | `data\eingang\VARIANTEN_VORLAGE_v0.4.xlsx` | 生成正式数据包的输入 |
 
 ## 3. 9 个数据块
 
@@ -209,13 +209,13 @@ datenpaket_kartonagen.json + QUELLEN_KARTONAGEN.md + pruefbericht_kartonagen.txt
 | --- | --- | --- |
 | **跑全部测试** | `.venv\Scripts\python -m pytest` | 只显示结果（多少通过/失败），**不改数据文件**；但会更新 `tests\ergebnisse\` 里的截图和记录 |
 | 重新生成示例数据包 | `.venv\Scripts\python generator\datenpaket_erzeugen.py` | 更新 `data\synthetic\datenpaket_v1.0\` 和 `uebergabe\Datenerhebung_Uebergabe_v1\` |
-| **生成正式数据包** | `.venv\Scripts\python generator\datenpaket_erzeugen.py --excel data\eingang\VARIANTEN_VORLAGE_v0.3.xlsx --datum 2026-11-30` | 更新 `data\kartonagen\` 里的三个文件，屏幕上打印检查报告 |
+| **生成正式数据包** | `.venv\Scripts\python generator\datenpaket_erzeugen.py --excel data\eingang\VARIANTEN_VORLAGE_v0.4.xlsx --datum 2026-12-01` | 更新 `data\kartonagen\` 里的三个文件，屏幕上打印检查报告 |
 | 用 Python 检查某个文件 | `.venv\Scripts\python generator\pruefe_json.py <文件>` | `OK` 或错误清单 |
 | 用 JS 检查某个文件 | `node generator\pruefe_datenpaket.js <文件>` | 同上 |
 
 **要不要每次都跑测试？** Jonas 改了 Excel → 先跑“生成正式数据包”，看报告是 0 错误 → 再跑全部测试，全部通过才算可以交。测试里有一条专门检查 `data\kartonagen\` 里的文件是不是最新的：如果你改了 Excel 却没重新生成，这条会失败提醒你。
 
-**`--datum 2026-11-30` 是什么？** 写进数据包 `meta` 里的生成日期。固定写一个日期，同样的 Excel 每次生成的文件就完全一样，测试才能比对。Jonas 交新版时把日期换成新日期，再重新生成。
+**`--datum 2026-12-01` 是什么？** 写进数据包 `meta` 里的生成日期。固定写一个日期，同样的 Excel 每次生成的文件就完全一样，测试才能比对。Jonas 交新版时把日期换成新日期，再重新生成。
 
 ## 9. 测试都测了什么（共 111 个）
 

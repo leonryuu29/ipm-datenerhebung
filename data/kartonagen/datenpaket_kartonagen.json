@@ -2,9 +2,9 @@
   "meta": {
     "schema_version": "1.0",
     "kennzeichnung": "SYNTHETIC",
-    "erzeugt_am": "2026-11-30",
+    "erzeugt_am": "2026-12-01",
     "seed": 20261126,
-    "beschreibung": "Kartonagen-Datenpaket aus VARIANTEN_VORLAGE_v0.3.xlsx: 18 Varianten nach RAJA-Katalog (Maße, Wellenart, Preisanker öffentlich) mit Modellannahmen für Absatz, Kunden und Kosten. Herleitung: QUELLEN_KARTONAGEN.md."
+    "beschreibung": "Kartonagen-Datenpaket aus VARIANTEN_VORLAGE_v0.4.xlsx: 18 Varianten. Maße und technische Eigenschaften (Wellenart, FEFCO-Typ) von K01–K15 stammen aus öffentlichen RAJA-Quellen. Bei K16–K18 sind Maße und technische Eigenschaften synthetisch festgelegt; als Preisanker dient jeweils ein RAJA-Artikel. Die Katalogpreise sind öffentliche RAJA-Preise. Absatz, Kunden, Marge, Rüstkosten, Status und der Herstellerpreis-Faktor sind Modellannahmen (SYNTHETIC). Herleitung: QUELLEN_KARTONAGEN.md."
   },
   "unternehmen": {
     "Unternehmen_ID": "U01",

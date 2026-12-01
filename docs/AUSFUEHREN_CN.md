@@ -107,7 +107,7 @@ python -m venv .venv
 ## 4b. 用 Jonas 的 Excel 生成正式数据包（01.12. 新增）
 
 ```
-.venv\Scripts\python generator\datenpaket_erzeugen.py --excel data\eingang\VARIANTEN_VORLAGE_v0.3.xlsx --datum 2026-11-30
+.venv\Scripts\python generator\datenpaket_erzeugen.py --excel data\eingang\VARIANTEN_VORLAGE_v0.4.xlsx --datum 2026-12-01
 ```
 
 结果在 `data\kartonagen\`：`datenpaket_kartonagen.json`（数据包）、`QUELLEN_KARTONAGEN.md`（来源和假设，直接从 Excel 的 Annahmen 页生成）、`pruefbericht_kartonagen.txt`（检查报告）。有错误时不会写 JSON。Jonas 改了 Excel 以后：把新文件放进 `data\eingang\`，重新跑这条命令，再跑全部测试。

@@ -107,7 +107,7 @@ def test_auftrags_hinweise(paket, fall):
 
 # ------------------------------------------------------------ Kartonagen-Paket aus Jonas' Excel
 
-EINGANG = WURZEL / "data" / "eingang" / "VARIANTEN_VORLAGE_v0.3.xlsx"
+EINGANG = WURZEL / "data" / "eingang" / "VARIANTEN_VORLAGE_v0.4.xlsx"
 KARTONAGEN = WURZEL / "data" / "kartonagen"
 
 
@@ -124,7 +124,7 @@ def test_excel_wird_fehlerfrei_gelesen(excel_info):
 
 
 def test_kartonagen_paket_besteht_pruefung_und_folgt_annahmen(excel_info):
-    paket = datenpaket_erzeugen.erzeuge(excel_info["varianten"], excel_info["annahmen"], erzeugt_am="2026-11-30")
+    paket = datenpaket_erzeugen.erzeuge(excel_info["varianten"], excel_info["annahmen"], erzeugt_am="2026-12-01")
     erg = pruefe_json.pruefe(paket)
     assert erg["ok"], erg["fehler"]
     assert erg["hinweise"] == ["meta: Daten sind als SYNTHETIC (erfunden) gekennzeichnet."]
@@ -135,11 +135,11 @@ def test_kartonagen_paket_besteht_pruefung_und_folgt_annahmen(excel_info):
 
 
 def test_kartonagen_dateien_sind_aktuell(tmp_path):
-    code = datenpaket_erzeugen.main(["--excel", str(EINGANG), "--out", str(tmp_path), "--datum", "2026-11-30"])
+    code = datenpaket_erzeugen.main(["--excel", str(EINGANG), "--out", str(tmp_path), "--datum", "2026-12-01"])
     assert code == 0
     for name in ("datenpaket_kartonagen.json", "QUELLEN_KARTONAGEN.md"):
         assert (tmp_path / name).read_text(encoding="utf-8") == (KARTONAGEN / name).read_text(encoding="utf-8"), \
-            f"{name} veraltet: python generator/datenpaket_erzeugen.py --excel {EINGANG.name} --datum 2026-11-30"
+            f"{name} veraltet: python generator/datenpaket_erzeugen.py --excel {EINGANG.name} --datum 2026-12-01"
 
 
 def test_quellen_stimmen_mit_excel_ueberein(excel_info):
@@ -158,7 +158,7 @@ def test_fehler_in_excel_ergibt_keine_datei(tmp_path):
     wb["Varianten"]["F3"] = "Bestseller"
     kaputt = tmp_path / "kaputt.xlsx"
     wb.save(kaputt)
-    code = datenpaket_erzeugen.main(["--excel", str(kaputt), "--out", str(tmp_path / "aus"), "--datum", "2026-11-30"])
+    code = datenpaket_erzeugen.main(["--excel", str(kaputt), "--out", str(tmp_path / "aus"), "--datum", "2026-12-01"])
     assert code == 1
     assert not (tmp_path / "aus" / "datenpaket_kartonagen.json").exists()
 
@@ -224,7 +224,7 @@ def test_js_kartonagen_und_kommandozeile():
 def test_quellen_pdf_inhalt_entspricht_md():
     import quellen_pdf
     md = (KARTONAGEN / "QUELLEN_KARTONAGEN.md").read_text(encoding="utf-8")
-    seite = quellen_pdf.html_seite(md, "2026-11-30")
+    seite = quellen_pdf.html_seite(md, "2026-12-01")
     assert "Jonas Flütebonies" in seite and "Yu Zhaoze" in seite and "Gruppe 6" in seite
     assert seite.count("<h3>") == 18
     for z in md.splitlines():

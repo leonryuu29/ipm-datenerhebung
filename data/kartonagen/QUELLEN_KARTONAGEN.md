@@ -1,6 +1,6 @@
 # Quellen und Annahmen – Kartonagen-Datenpaket
 
-Automatisch erzeugt aus `VARIANTEN_VORLAGE_v0.3.xlsx` (Blatt „Annahmen“) am 2026-11-30. Nicht von Hand ändern – bei Änderungen die Excel-Datei anpassen und neu erzeugen.
+Automatisch erzeugt aus `VARIANTEN_VORLAGE_v0.4.xlsx` (Blatt „Annahmen“) am 2026-12-01. Nicht von Hand ändern – bei Änderungen die Excel-Datei anpassen und neu erzeugen.
 
 Kennzeichnung: Maße und technische Eigenschaften (Wellenart, FEFCO-Typ) von K01–K15 stammen aus öffentlichen RAJA-Quellen. Bei K16–K18 sind Maße und technische Eigenschaften synthetisch festgelegt; als Preisanker dient jeweils ein RAJA-Artikel. Die Katalogpreise sind öffentliche RAJA-Preise. Absatz, Kunden, Marge, Rüstkosten, Status und der Herstellerpreis-Faktor sind **Modellannahmen** (SYNTHETIC).
 
@@ -76,7 +76,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q01 |
 | Katalogpreis_Referenz | 0.8 | EUR/Stück | Öffentlicher Katalog | RAJA CAS16. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q01 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 0.48 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K01 ergibt dies 0.48 EUR je Stück. | Q01 |
+| Preis_EUR | 0.48 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q01 |
 | Anzahl_Kunden | 60 | Kunden/Jahr | Modellannahme | Breit eingesetzte Standardgröße für leichten Versand. Bestseller mit wiederkehrenden Aufträgen. 60 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 12 | pro Jahr | Modellannahme | 12 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 800 | Stück/Auftrag | Modellannahme | 800 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -100,7 +100,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q02 |
 | Katalogpreis_Referenz | 1.81 | EUR/Stück | Öffentlicher Katalog | RAJA CAD03. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q02 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 1.09 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K02 ergibt dies 1.09 EUR je Stück. | Q02 |
+| Preis_EUR | 1.09 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q02 |
 | Anzahl_Kunden | 18 | Kunden/Jahr | Modellannahme | Gleiches Innenmaß wie K01. BC-Welle für Kunden mit höherem Schutzbedarf. 18 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 8 | pro Jahr | Modellannahme | 8 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1000 | Stück/Auftrag | Modellannahme | 1000 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -124,7 +124,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q03 |
 | Katalogpreis_Referenz | 1.92 | EUR/Stück | Öffentlicher Katalog | RAJA CAD04. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q03 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 1.15 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K03 ergibt dies 1.15 EUR je Stück. | Q03 |
+| Preis_EUR | 1.15 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q03 |
 | Anzahl_Kunden | 6 | Kunden/Jahr | Modellannahme | Zusätzliche Höhe gegenüber K02. Begrenzte Nachfrage und häufigere Umstellungen. 6 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 4 | pro Jahr | Modellannahme | 4 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1500 | Stück/Auftrag | Modellannahme | 1500 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -148,7 +148,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q04 |
 | Katalogpreis_Referenz | 1.81 | EUR/Stück | Öffentlicher Katalog | RAJA CAS17. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q04 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 1.09 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K04 ergibt dies 1.09 EUR je Stück. | Q04 |
+| Preis_EUR | 1.09 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q04 |
 | Anzahl_Kunden | 40 | Kunden/Jahr | Modellannahme | Zweiter Bestseller für mittelgroße Versandgüter mit gebündelten Fertigungsaufträgen. 40 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 10 | pro Jahr | Modellannahme | 10 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 900 | Stück/Auftrag | Modellannahme | 900 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -172,7 +172,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q05 |
 | Katalogpreis_Referenz | 2.06 | EUR/Stück | Öffentlicher Katalog | RAJA CAD04B. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q05 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 1.24 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K05 ergibt dies 1.24 EUR je Stück. | Q05 |
+| Preis_EUR | 1.24 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q05 |
 | Anzahl_Kunden | 25 | Kunden/Jahr | Modellannahme | BC-Alternative zu K04 für höheren Schutzbedarf bei gleichem Innenmaß. 25 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 8 | pro Jahr | Modellannahme | 8 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1200 | Stück/Auftrag | Modellannahme | 1200 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -196,7 +196,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q06 |
 | Katalogpreis_Referenz | 1.58 | EUR/Stück | Öffentlicher Katalog | RAJA CAS18. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q06 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 0.95 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K06 ergibt dies 0.95 EUR je Stück. | Q06 |
+| Preis_EUR | 0.95 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q06 |
 | Anzahl_Kunden | 12 | Kunden/Jahr | Modellannahme | Flacher quadratischer Standardkarton mit mittlerer Nachfrage. 12 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 6 | pro Jahr | Modellannahme | 6 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1000 | Stück/Auftrag | Modellannahme | 1000 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -220,7 +220,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q07 |
 | Katalogpreis_Referenz | 2.06 | EUR/Stück | Öffentlicher Katalog | RAJA CAD04C. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q07 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 1.24 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K07 ergibt dies 1.24 EUR je Stück. | Q07 |
+| Preis_EUR | 1.24 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q07 |
 | Anzahl_Kunden | 5 | Kunden/Jahr | Modellannahme | BC-Alternative zu K06 mit geringer Nachfrage und kurzen Produktionslosen. 5 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 4 | pro Jahr | Modellannahme | 4 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 900 | Stück/Auftrag | Modellannahme | 900 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -244,7 +244,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q08 |
 | Katalogpreis_Referenz | 1.64 | EUR/Stück | Öffentlicher Katalog | RAJA CAS18A. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q08 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 0.98 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K08 ergibt dies 0.98 EUR je Stück. | Q08 |
+| Preis_EUR | 0.98 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q08 |
 | Anzahl_Kunden | 8 | Kunden/Jahr | Modellannahme | Quadratisches Zwischenformat mit stabiler Nachfrage aus mehreren Branchen. 8 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 5 | pro Jahr | Modellannahme | 5 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1000 | Stück/Auftrag | Modellannahme | 1000 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -268,7 +268,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q09 |
 | Katalogpreis_Referenz | 2.2 | EUR/Stück | Öffentlicher Katalog | RAJA CAD04D. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q09 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 1.32 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K09 ergibt dies 1.32 EUR je Stück. | Q09 |
+| Preis_EUR | 1.32 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q09 |
 | Anzahl_Kunden | 4 | Kunden/Jahr | Modellannahme | BC-Alternative zu K08 mit wenigen Kunden und häufigen Wechseln zwischen Kleinaufträgen. 4 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 3 | pro Jahr | Modellannahme | 3 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1000 | Stück/Auftrag | Modellannahme | 1000 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -292,7 +292,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q10 |
 | Katalogpreis_Referenz | 2.02 | EUR/Stück | Öffentlicher Katalog | RAJA CAS19. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q10 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 1.21 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K10 ergibt dies 1.21 EUR je Stück. | Q10 |
+| Preis_EUR | 1.21 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q10 |
 | Anzahl_Kunden | 15 | Kunden/Jahr | Modellannahme | Kubischer Standardkarton für regelmäßige Versandaufträge. 15 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 6 | pro Jahr | Modellannahme | 6 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1000 | Stück/Auftrag | Modellannahme | 1000 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -316,7 +316,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q11 |
 | Katalogpreis_Referenz | 1.82 | EUR/Stück | Öffentlicher Katalog | RAJA CAD05. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q11 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 1.09 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K11 ergibt dies 1.09 EUR je Stück. | Q11 |
+| Preis_EUR | 1.09 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q11 |
 | Anzahl_Kunden | 20 | Kunden/Jahr | Modellannahme | Kubische BC-Variante für höheren Schutzbedarf mit planbaren Aufträgen. 20 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 6 | pro Jahr | Modellannahme | 6 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1200 | Stück/Auftrag | Modellannahme | 1200 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -340,7 +340,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q12 |
 | Katalogpreis_Referenz | 1.26 | EUR/Stück | Öffentlicher Katalog | RAJA CAS15A. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q12 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 0.76 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K12 ergibt dies 0.76 EUR je Stück. | Q12 |
+| Preis_EUR | 0.76 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q12 |
 | Anzahl_Kunden | 24 | Kunden/Jahr | Modellannahme | Flaches Versandformat mit regelmäßigen Abrufen und niedriger Rüstbelastung. 24 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 8 | pro Jahr | Modellannahme | 8 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1000 | Stück/Auftrag | Modellannahme | 1000 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -364,7 +364,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q13 |
 | Katalogpreis_Referenz | 1.36 | EUR/Stück | Öffentlicher Katalog | RAJA CAS15C. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q13 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 0.82 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K13 ergibt dies 0.82 EUR je Stück. | Q13 |
+| Preis_EUR | 0.82 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q13 |
 | Anzahl_Kunden | 48 | Kunden/Jahr | Modellannahme | Dritter Bestseller im flachen Versandsegment mit hoher Kundenbreite. 48 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 10 | pro Jahr | Modellannahme | 10 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1000 | Stück/Auftrag | Modellannahme | 1000 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -388,7 +388,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q14 |
 | Katalogpreis_Referenz | 1.92 | EUR/Stück | Öffentlicher Katalog | RAJA CAD05E. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q14 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 1.15 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K14 ergibt dies 1.15 EUR je Stück. | Q14 |
+| Preis_EUR | 1.15 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q14 |
 | Anzahl_Kunden | 10 | Kunden/Jahr | Modellannahme | BC-Alternative zu K13 für Kunden mit erhöhtem Schutzbedarf. 10 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 6 | pro Jahr | Modellannahme | 6 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1000 | Stück/Auftrag | Modellannahme | 1000 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -412,7 +412,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Standardausführung als Annahme | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Q15 |
 | Katalogpreis_Referenz | 1.49 | EUR/Stück | Öffentlicher Katalog | RAJA CAS15B. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q15 |
 | Sonderfaktor | 1 | Faktor | Modellannahme | Faktor 1 für die unbedruckte Referenzausführung. | Modell |
-| Preis_EUR | 0.89 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K15 ergibt dies 0.89 EUR je Stück. | Q15 |
+| Preis_EUR | 0.89 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q15 |
 | Anzahl_Kunden | 3 | Kunden/Jahr | Modellannahme | Drei verbliebene Kunden rufen den Auslaufkarton ab. | Modell |
 | Bestellungen_pro_Kunde | 2 | pro Jahr | Modellannahme | 2 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 1000 | Stück/Auftrag | Modellannahme | 1000 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -436,7 +436,7 @@ Quellentexte:
 | Druck | 1-farbig | Ausführung | Synthetischer Testfall | Einfarbiges Kundenlogo für die Pilotserie der Musterhefte. | Modell |
 | Katalogpreis_Referenz | 1.16 | EUR/Stück | Öffentlicher Katalog | RAJA CAS14. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q16 |
 | Sonderfaktor | 1.25 | Faktor | Modellannahme | 25 % Zuschlag für Sonderformat und einfarbigen Druck der Pilotserie. | Modell |
-| Preis_EUR | 0.87 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K16 ergibt dies 0.87 EUR je Stück. | Q16 |
+| Preis_EUR | 0.87 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q16 |
 | Anzahl_Kunden | 2 | Kunden/Jahr | Modellannahme | Zwei Testkunden erproben die Zukunftsvariante. | Modell |
 | Bestellungen_pro_Kunde | 1 | pro Jahr | Modellannahme | Ein Pilotabruf je Testkunde. | Modell |
 | Mittlere_Bestellmenge | 250 | Stück/Auftrag | Modellannahme | 250 Stück als durchschnittliche Bestellmenge für diesen Fall. Kunden und Aufträge können um diesen Mittelwert streuen. | Modell |
@@ -460,7 +460,7 @@ Quellentexte:
 | Druck | ohne | Ausführung | Synthetischer Testfall | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Modell |
 | Katalogpreis_Referenz | 1.92 | EUR/Stück | Öffentlicher Katalog | RAJA CAD05E. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q17 |
 | Sonderfaktor | 1.4 | Faktor | Modellannahme | 40 % Zuschlag für Sonderformat und sehr kleine Fertigungslose. | Modell |
-| Preis_EUR | 1.61 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K17 ergibt dies 1.61 EUR je Stück. | Q17 |
+| Preis_EUR | 1.61 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q17 |
 | Anzahl_Kunden | 4 | Kunden/Jahr | Modellannahme | Fiktive schmale Sondergröße für Ersatzteilsets. 800 Stück als Kleinserie. Breiterer Standardkarton mit geändertem Einsatz wäre eine Alternative. 4 kaufende Kunden als angenommene Nachfragebreite. | Modell |
 | Bestellungen_pro_Kunde | 2 | pro Jahr | Modellannahme | 2 durchschnittliche Bestellungen je Kunde und Jahr passend zur Nachfragehäufigkeit des Falls. | Modell |
 | Mittlere_Bestellmenge | 100 | Stück/Auftrag | Modellannahme | 100 Stück je Bestellung bilden sehr kleine Sonderlose ab. | Modell |
@@ -484,13 +484,13 @@ Quellentexte:
 | Druck | ohne | Ausführung | Synthetischer Testfall | Unbedruckte Grundausführung für den Vergleich ausgewählt. Individuelle Druckoptionen sind zusätzliche Ausführungen. | Modell |
 | Katalogpreis_Referenz | 2.2 | EUR/Stück | Öffentlicher Katalog | RAJA CAD04D. Preisstaffel ab 200 Stück aus RAJA Deutschland September 2026. Bei Sondermaßen dient der Artikel nur als Preisanker. | Q18 |
 | Sonderfaktor | 1.15 | Faktor | Modellannahme | 15 % Zuschlag für kundenspezifisches Format bei hohen Abrufmengen. | Modell |
-| Preis_EUR | 1.52 (berechnet) | EUR/Stück | Abgeleitete Annahme | Gerundeter Referenzpreis × Herstellerpreis-Faktor in C6 × Sonderfaktor. Bei K18 ergibt dies 1.52 EUR je Stück. | Q18 |
+| Preis_EUR | 1.52 (berechnet) | EUR/Stück | Abgeleitete Annahme | Katalogpreis × Herstellerpreis-Faktor in Annahmen!C6 × Sonderfaktor. Das Ergebnis wird auf zwei Nachkommastellen gerundet. | Q18 |
 | Anzahl_Kunden | 1 | Kunden/Jahr | Modellannahme | Genau ein Großkunde kauft diese Sondergröße. | Modell |
 | Bestellungen_pro_Kunde | 10 | pro Jahr | Modellannahme | Zehn geplante Abrufe des einen Großkunden im Modelljahr. | Modell |
 | Mittlere_Bestellmenge | 28000 | Stück/Auftrag | Modellannahme | 28.000 Stück je Abruf aufgrund des hohen Jahresbedarfs des Großkunden. | Modell |
 | Absatz_Stk | 280000 (berechnet) | Stück/Jahr | Abgeleitete Annahme | 1 Kunden × 10 Bestellungen je Kunde × 28000 Stück = 280000 Stück im Modelljahr. | Modell |
 | Marge_Pct | 12 | % vom Umsatz | Modellannahme | 12 % Deckungsbeitrag wegen ausgehandeltem Großkundenpreis. Test auf Zielkonflikt zwischen Umsatz und Mindestmarge. | Modell |
-| Ruestkosten_Index | 6 | Index 1 bis 10 | Modellannahme | Mittlere Rüstbelastung durch kleinere Lose und zusätzliche Formatwechsel. | Modell |
+| Ruestkosten_Index | 6 | Index 1 bis 10 | Modellannahme | Mittlere Rüstbelastung durch die gesonderte Formateinstellung und zusätzliche Maßprüfungen für den kundenspezifischen Einsatz. | Modell |
 | Hauptkunde_Anteil_Pct | 100 | % Variantenumsatz | Modellannahme | 100 % da genau ein Kunde die Variante abnimmt. | Modell |
 | Umsatz_TEUR | 425.6 (berechnet) | Tsd. EUR/Jahr | Berechnung | Absatz_Stk × gerundeter Herstellerpreis_EUR / 1000. Einheitliche Berechnung in Varianten!B. | Modell |
 | Status | Sonderlocke | Kategorie | Modellannahme | Fiktive Sondergröße für ein schweres Antriebsmodul eines einzigen Großkunden. Vorgegebener Schaumstoffeinsatz erfordert das Innenmaß und BC-Welle. Hohe Abrufe und ausgehandelter niedriger Deckungsbeitrag. | Modell |

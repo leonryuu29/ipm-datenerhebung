@@ -14,6 +14,6 @@ Hier steht jede öffentliche Quelle, aus der Werte in unsere Datensätze überno
 - Unser fiktives Unternehmen ist nicht Rajapack und wird nicht so genannt.
 
 
-## Kartonagen-Daten (Jonas, Stand 30.11.2026)
+## Kartonagen-Daten (Jonas, Stand 01.12.2026, Vorlage v0.4)
 
-Die Quellen der 18 Varianten (RAJA-Katalog DE 09/2026 und RAJA-Produktseiten CH, Abruf 30.11.2026) stehen vollständig in `data/kartonagen/QUELLEN_KARTONAGEN.md`. Diese Datei wird aus dem Blatt „Annahmen“ der Vorlage `data/eingang/VARIANTEN_VORLAGE_v0.3.xlsx` erzeugt.
+Die Quellen der 18 Varianten (RAJA-Katalog DE 09/2026 und RAJA-Produktseiten CH, Abruf 30.11.2026) stehen vollständig in `data/kartonagen/QUELLEN_KARTONAGEN.md`. Diese Datei wird aus dem Blatt „Annahmen“ der Vorlage `data/eingang/VARIANTEN_VORLAGE_v0.4.xlsx` erzeugt.
