@@ -42,6 +42,7 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 | 24.11. | Was in der Oberfläche gewählt wird (Strategie, Umwelt usw.), steht nicht in der JSON. | Teammeeting 24.11. | BESCHLOSSEN |
 | 24.11. | Die Konsistenzprüfung in der Oberfläche läuft als Python-Skript nach dem Upload; dafür kann unsere Prüfung (`generator/pruefen.py`) verwendet werden. | Teammeeting 24.11. (Yannick) | VORSCHLAG |
 | 26.11. | Datenpaket v1.0 übergeben: ein JSON mit allen ERP-Blöcken, Struktur endgültig, Werte SYNTHETIC. Kernblöcke (Pflicht): unternehmen, varianten, kunden, kosten; optional: stueckliste, arbeitsplan, auftraege, kundenanforderungen, wettbewerb. Ohne Strategieprofil; `Strategie` und `Fertigungsart` aus `unternehmen` entfernt. | `uebergabe/Datenerhebung_Uebergabe_v1/`, Yu | VORSCHLAG (Bestätigung durch Umsetzung OFFEN) |
+| 01.12. | Kartonagen-Datenpaket aus Vorlage v0.4 (Jonas' Korrekturen: Kennzeichnung K01–K15 echt / K16–K18 synthetisch, Preisherleitung „erst rechnen, dann runden“, Begründung K18) im Team-Repo `05_Daten/` (Branch `daten/datenpaket-v1`, PR #1, Entwurf). Termin 04.12. damit vorzeitig erfüllt. | Yu, Jonas | ERLEDIGT (Review durch Yannick OFFEN) |
 | 01.12. | Jonas' Vorlage v0.3 (18 Varianten, Blatt „Annahmen“ mit Quellen Q01–Q18) geprüft: 0 Fehler. Generator liest die Excel direkt; Kunden und Aufträge folgen Anzahl_Kunden, Hauptkunde_Anteil_Pct und Bestellungen_pro_Kunde (Summe Aufträge = Absatz). Quellenübersicht `data/kartonagen/QUELLEN_KARTONAGEN.md` wird aus der Excel erzeugt. | Yu, Jonas | BESCHLOSSEN (Teilprojekt) |
 | 01.12. | Prüfung zusätzlich als JavaScript (`pruefe_datenpaket.js`), gleiche Regeln wie Python (Paritätstests), weil der Prototyp vorerst ohne Backend läuft. Ablage im Team-Repo in `05_Daten/` auf eigenem Branch von main (Absprache Yannick 30.11.: nicht auf imp/frontend). | Yu, Yannick | BESCHLOSSEN |
 | 26.11. | Konsistenzprüfung als eigenständiges Skript `pruefe_json.py` (Kommandozeile und Funktion `pruefe()`), prüft Schema, eindeutige Kennungen und Verweise zwischen Blöcken. | Yu | VORSCHLAG |
@@ -69,26 +70,28 @@ Wie könnte ein KI-Agent aussehen, der anhand von Stücklisten, Portfolioübersi
 
 ## 4. Stand der Arbeitspakete
 
-| AP | Stand 24.11. |
+| AP | Stand 01.12. |
 | --- | --- |
 | D1 Mindestfelder | Abgeschlossen: Die Umsetzung übernimmt unseren Datenplan (v0.2). |
-| D2 Produktfall und Strategieprofile | Kartonagenfall bestätigt. Jonas hat 15 Varianten aus dem RAJA-Katalog; Geschäftszahlen fehlen noch. Strategieprofile werden in der Oberfläche gewählt, nicht in der JSON. |
+| D2 Produktfall und Strategieprofile | Abgeschlossen: 18 Varianten (K01–K15 RAJA, K16–K18 synthetische Sonderfälle) mit Geschäftszahlen und begründeten Annahmen (Vorlage v0.4, Jonas). Strategie wird in der Oberfläche gewählt. |
 | D3 Datenmodell und JSON-Schema | Datenpaket v1.0 (`schema/datenpaket_v1.0.schema.json`); Variantentabelle für Prototyp und Excel-Vorlage bleibt v0.2. |
-| D6/D9 Datenpaket als JSON | Beispielpaket v1.0 mit 14 Testvarianten übergeben (26.11.). Echte Kartonagen-Daten bis 04.12. |
-| D7/D10 Validierung, Integration | `pruefe_json.py` für den Button „Konsistenz prüfen“; 84 Tests grün. Anbindung an die Website OFFEN. |
+| D6/D9 Datenpaket als JSON | Erledigt 01.12.: `datenpaket_kartonagen.json` (18 Varianten, 75 Kunden, 2600 Aufträge) plus Quellen-PDF im Team-Repo (PR #1). Review OFFEN. |
+| D7/D10 Validierung, Integration | Prüfung in Python und JavaScript (gleiche Regeln); 112 Tests grün (Linux und Windows). Anbindung an die Website OFFEN (wartet auf Entscheidung zu imp/frontend). |
 | D8 Testszenarien | Testfallkatalog v0.1; passt zum gewünschten Kartonagen-Beispiel. |
 | D11 Doku | Kapitel Beispieldaten/Datengenerierung, je ca. 8 Seiten Yu und Jonas. |
 
 ## 5. Offene Punkte
 
 1. (Teilweise gelöst 26.11.: alle Blöcke, Kern/optional.) Welche optionalen Blöcke braucht die Umsetzung wirklich? Yannick: „das ERP-Ding ist egal, nur die JSON“ – Vorschlag: Varianten plus die Blöcke, die die KI für die Empfehlung braucht (Stückliste, Kosten, Kunden), alles in einer Datei.
-2. Geschäftszahlen für Jonas' 15 RAJA-Varianten: Annahmen und Begründung (Jonas).
+2. (Erledigt 01.12.) Geschäftszahlen und Annahmen von Jonas, Vorlage v0.4.
+2a. Kapazität je Arbeitsplatz für „Kapazität vs. Deckungsbeitrag“ (Phase 3 der Umsetzung) fehlt – bei Yannick nachfragen.
+2b. `wettbewerb` und `kundenanforderungen` sind Platzhalter; echte Wettbewerbsdaten optional (Jonas).
 3. Regelwerk: Wie soll die KI mit den Datenblöcken umgehen? Noch niemand zugeteilt.
 4. Schnittstelle: Wie wird unsere Prüfung im Backend der Website aufgerufen (Kommandozeile, Funktion, eigene API)?
 5. Vorlage für die Doku: Vorlage der HSBI oder die Doku von Gruppe 2 aus dem letzten Semester (`Gruppe 2 Chatbot HSBI.pdf` im Drive).
 6. Analyse je Produktgruppe statt für das ganze Unternehmen – Folgen für die Datenstruktur.
 7. Klären, ob später reale oder anonymisierte Daten von Steffen Feld möglich sind.
-8. Arbeitszeiten laufend an Mark melden (bis 20.11. gemeldet: ca. 23 h Yu).
+8. Arbeitszeiten laufend an Mark melden (bis 20.11.: ca. 23 h Yu; KW 48: ca. 12 h, gemeldet 30.11.).
 
 ## 6. Quellen
 
