@@ -2,7 +2,7 @@
 
 Automatisch erzeugt aus `VARIANTEN_VORLAGE_v0.3.xlsx` (Blatt „Annahmen“) am 2026-11-30. Nicht von Hand ändern – bei Änderungen die Excel-Datei anpassen und neu erzeugen.
 
-Kennzeichnung: Maße, Wellenart, FEFCO-Typ und Katalogpreise stammen aus öffentlichen RAJA-Quellen. Absatz, Kunden, Marge, Rüstkosten, Status und der Herstellerpreis-Faktor sind **Modellannahmen** (SYNTHETIC).
+Kennzeichnung: Maße und technische Eigenschaften (Wellenart, FEFCO-Typ) von K01–K15 stammen aus öffentlichen RAJA-Quellen. Bei K16–K18 sind Maße und technische Eigenschaften synthetisch festgelegt; als Preisanker dient jeweils ein RAJA-Artikel. Die Katalogpreise sind öffentliche RAJA-Preise. Absatz, Kunden, Marge, Rüstkosten, Status und der Herstellerpreis-Faktor sind **Modellannahmen** (SYNTHETIC).
 
 ## 1. Allgemeine Annahmen
 

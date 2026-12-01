@@ -251,14 +251,32 @@ def _md(x) -> str:
     return "" if x is None else str(x).replace("|", "/").replace("\n", " ")
 
 
+def _kennzeichnung(info: dict, werte: dict) -> str:
+    """Welche Varianten echte RAJA-Maße haben und welche synthetische (Quelle mit „fiktiv“ oder „synthetisch“)."""
+    q_je_v = {d["Variante"]: d["Quelle"] for d in info["details"] if d["Quelle"] and str(d["Quelle"]).startswith("Q")}
+    def kurz(vid):
+        return vid.split("_")[0]
+    synth = [kurz(v) for v in werte if re.search(r"fiktiv|synthetisch", str(info["quellen"].get(q_je_v.get(v, ""), {}).get("Text", "")), re.I)]
+    echt = [kurz(v) for v in werte if kurz(v) not in synth]
+    def spanne(liste):
+        return f"{liste[0]}–{liste[-1]}" if len(liste) > 2 else ", ".join(liste)
+    t = "Kennzeichnung: "
+    if echt:
+        t += f"Maße und technische Eigenschaften (Wellenart, FEFCO-Typ) von {spanne(echt)} stammen aus öffentlichen RAJA-Quellen. "
+    if synth:
+        t += f"Bei {spanne(synth)} sind Maße und technische Eigenschaften synthetisch festgelegt; als Preisanker dient jeweils ein RAJA-Artikel. "
+    t += ("Die Katalogpreise sind öffentliche RAJA-Preise. Absatz, Kunden, Marge, Rüstkosten, Status und der "
+          "Herstellerpreis-Faktor sind **Modellannahmen** (SYNTHETIC).")
+    return t
+
+
 def quellen_md(excel_name: str, info: dict, paket: dict) -> str:
     """QUELLEN_KARTONAGEN.md – direkt aus dem Blatt „Annahmen“, damit Text und Daten übereinstimmen."""
     werte = {v["Variante"]: v for v in paket["varianten"]}
     z = [f"# Quellen und Annahmen – Kartonagen-Datenpaket", "",
          f"Automatisch erzeugt aus `{excel_name}` (Blatt „Annahmen“) am {paket['meta']['erzeugt_am']}. "
          "Nicht von Hand ändern – bei Änderungen die Excel-Datei anpassen und neu erzeugen.", "",
-         "Kennzeichnung: Maße, Wellenart, FEFCO-Typ und Katalogpreise stammen aus öffentlichen RAJA-Quellen. "
-         "Absatz, Kunden, Marge, Rüstkosten, Status und der Herstellerpreis-Faktor sind **Modellannahmen** (SYNTHETIC).", "",
+         _kennzeichnung(info, werte), "",
          "## 1. Allgemeine Annahmen", ""]
     for a in info["allgemein"]:
         if a["Parameter"]:
