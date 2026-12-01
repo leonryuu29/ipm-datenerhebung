@@ -112,6 +112,12 @@ python -m venv .venv
 
 结果在 `data\kartonagen\`：`datenpaket_kartonagen.json`（数据包）、`QUELLEN_KARTONAGEN.md`（来源和假设，直接从 Excel 的 Annahmen 页生成）、`pruefbericht_kartonagen.txt`（检查报告）。有错误时不会写 JSON。Jonas 改了 Excel 以后：把新文件放进 `data\eingang\`，重新跑这条命令，再跑全部测试。
 
+来源说明的 PDF 版（团队看、论文附录用；每次 MD 更新后重新生成）：
+
+```
+.venv\Scripts\python generator\quellen_pdf.py
+```
+
 JS 版检查（需要 Node）：
 
 ```

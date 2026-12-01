@@ -219,3 +219,14 @@ def test_js_kartonagen_und_kommandozeile():
     nein = subprocess.run([NODE, "pruefe_datenpaket.js", "datenpaket_fehlerbeispiel.json"], cwd=UEBERGABE, capture_output=True, text=True, encoding="utf-8")
     assert ok.returncode == 0 and ok.stdout.startswith("OK")
     assert nein.returncode == 1 and "3 Fehler" in nein.stdout
+
+
+def test_quellen_pdf_inhalt_entspricht_md():
+    import quellen_pdf
+    md = (KARTONAGEN / "QUELLEN_KARTONAGEN.md").read_text(encoding="utf-8")
+    seite = quellen_pdf.html_seite(md, "2026-11-30")
+    assert "Jonas Flütebonies" in seite and "Yu Zhaoze" in seite and "Gruppe 6" in seite
+    assert seite.count("<h3>") == 18
+    for z in md.splitlines():
+        if z.startswith("| K") and "_0201_" in z:
+            assert z.split("|")[1].strip() in seite
