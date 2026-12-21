@@ -1,6 +1,8 @@
 # IPM Thema 6 – Teilprojekt Datenerhebung
 
 Datengrundlage für den Prototyp des KI-gestützten Variantenmanagements (Projektteam 6, HSBI, WiSe 2026/27).
+
+> **Status: abgeschlossen.** Das Semesterprojekt ist beendet; dieses Repo bleibt als Endstand erhalten. Das Datenpaket ist in das Team-Repo [YanOkoli/hsbi-ipm](https://github.com/YanOkoli/hsbi-ipm) (Ordner `05_Daten`) eingeflossen; eine Archivkopie liegt unter [leonryuu29/hsbi-ipm](https://github.com/leonryuu29/hsbi-ipm).
 Verantwortlich: Yu Zhaoze (Technik), Jonas Flütebonies (Fachlichkeit).
 
 > **Kurz (中文):** 数据采集子项目的仓库。我们提供模拟 ERP 导出的虚构数据集和数据约定（JSON Schema），作为团队 Interface/原型的输入。测试阶段用虚构数据；结构按真实 ERP 设计，以后可直接换真实数据。
